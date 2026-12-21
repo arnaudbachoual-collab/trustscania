@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustScan IA · L'IA recommande-t-elle votre entreprise ? Test gratuit</title>
+<meta name="description" content="Tapez l'adresse de votre site : TrustScan IA vous montre ce que ChatGPT, Gemini ou Perplexity comprennent de votre entreprise. Test gratuit en 1 minute, puis audit complet à 47 € TTC au lieu de 99 € jusqu'au 24 décembre.">
+<link rel="canonical" href="https://trustscania.fr/">
+<link rel="alternate" hreflang="fr" href="https://trustscania.fr/">
+<link rel="alternate" hreflang="en" href="https://trustscania.fr/en">
+<link rel="alternate" hreflang="x-default" href="https://trustscania.fr/">
+<meta name="theme-color" content="#0E2350">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="TrustScan IA">
+<meta property="og:url" content="https://trustscania.fr/">
+<meta property="og:title" content="L'IA recommande-t-elle votre entreprise ? Faites le test gratuit">
+<meta property="og:description" content="Ce que ChatGPT, Gemini ou Perplexity comprennent de votre site, en 1 minute. Puis l'audit complet à 47 € TTC au lieu de 99 € jusqu'au 24 décembre.">
+<meta property="og:image" content="https://trustscania.fr/consensus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://trustscania.fr/#org","name":"TrustScan IA","alternateName":"TrustScania","url":"https://trustscania.fr/","logo":"https://trustscania.fr/favicon.png","email":"contact@trustscania.fr","sameAs":["https://www.instagram.com/trustscania/","https://trustscania.gumroad.com/"]},
+{"@type":"WebSite","@id":"https://trustscania.fr/#site","url":"https://trustscania.fr/","name":"TrustScan IA","inLanguage":"fr-FR","publisher":{"@id":"https://trustscania.fr/#org"}},
+{"@type":"Service","name":"Audit TRUSTSCAN Consensus IA","serviceType":"Audit de visibilité dans les intelligences artificielles","provider":{"@id":"https://trustscania.fr/#org"},"areaServed":"FR","offers":{"@type":"Offer","price":"47","priceCurrency":"EUR","priceValidUntil":"2026-12-24","url":"https://trustscania.gumroad.com/l/owizps/NOEL47"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Qu'est-ce que vous analysez exactement ?","acceptedAnswer":{"@type":"Answer","text":"L'audit est réalisé à partir des contenus publics de votre site : clarté du message, crédibilité perçue, cohérence du positionnement, signaux de confiance et compréhension par les intelligences artificielles."}},
+{"@type":"Question","name":"Faut-il des connaissances techniques ?","acceptedAnswer":{"@type":"Answer","text":"Non. Vous donnez l'adresse de votre site, nous faisons le reste. Le rapport est écrit simplement, avec 3 actions prioritaires."}},
+{"@type":"Question","name":"En combien de temps je reçois mon rapport ?","acceptedAnswer":{"@type":"Answer","text":"Sous 48 heures ouvrées après la validation de votre commande et la réception de l'adresse du site à analyser."}},
+{"@type":"Question","name":"Est-ce un audit SEO ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'analyse porte sur la perception de votre site par les intelligences artificielles. Elle ne constitue pas un audit juridique, financier, SEO ou de cybersécurité."}}
+]}
+]}
+</script>
+<style>
+
+
+
+
+
+
+
+/* Plan
+   Sujet : artisans et commerces de proximité qui veulent savoir si les IA les citent.
+   Idée : le monde de l'artisan. La question posée à l'IA est écrite en grand, et l'offre se présente comme un devis,
+   le document que chaque artisan connaît par cœur. Le devis est le seul élément « fort » de la page ; le reste reste sobre.
+   Couleurs : encre #0E2350, bleu TrustScan #1F6FE0, papier #FFFFFF, brume #EEF2F8, surligneur #FFE45C (une seule touche : ce qu'on veut voir cité), alerte #D9541E.
+   Typo : Archivo élargi (titres, comme le lettrage d'un utilitaire d'artisan) + Source Sans 3 (texte). Alignement à gauche partout. */
+:root{--ink:#0E2350;--ink2:#3B4A6B;--blue:#1F6FE0;--paper:#fff;--mist:#EEF2F8;--line:#D5DDEA;--hl:#FFE45C;--warn:#D9541E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:118%;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.2vw,76px);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:21px;font-weight:700;font-stretch:112%}
+p{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lead{font-size:clamp(19px,1.6vw,21px);color:var(--ink2);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:10px;border:0;font:700 17px "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--blue);color:#fff}.btn.solid:hover{background:#1559BD}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#17336f}
+.btn:disabled{opacity:.6;cursor:progress}
+/* en-tête */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink);font:800 19px Archivo,sans-serif;font-stretch:118%}
+.brand img{width:34px;height:34px}
+.nav a.l{color:var(--ink2);text-decoration:none;font-weight:600}.nav a.l:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+/* héros */
+.hero{padding:clamp(56px,8vw,104px) 0 clamp(48px,7vw,88px)}
+.hero h1 q{quotes:"«\00a0" "\00a0»"}
+.nw{white-space:nowrap}
+.hero .lead{margin-top:26px}
+.scan{margin-top:38px;max-width:780px}
+.scan label{display:block;font-weight:700;margin-bottom:10px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.field{flex:1 1 300px;position:relative}
+.field input{width:100%;min-height:64px;border:2px solid var(--ink);border-radius:10px;padding:0 18px;font:600 21px "Source Sans 3",sans-serif;color:var(--ink);background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 86%,transparent 86%) no-repeat 18px 0/0 100%,#fff;transition:background-size .5s ease}
+.field input:not(:placeholder-shown){background-size:calc(100% - 36px) 100%}
+.field input::placeholder{color:#8A96AE;font-weight:400}
+.field input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row .btn{min-height:64px;font-size:18px;padding:0 30px}
+.hint{margin-top:12px;font-size:16px;color:var(--ink2)}
+.err{margin-top:10px;color:var(--warn);font-weight:600}
+.status{margin-top:10px;font-weight:600;color:var(--blue)}.status:empty{display:none}
+/* réponse type */
+.answer{background:var(--ink);color:#fff}
+.answer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,80px);align-items:center}
+.answer .lead{color:#C9D4EA;margin-top:20px}
+.chat{background:#fff;color:var(--ink);border-radius:14px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.chat .who{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.chat .q{background:var(--mist);border-radius:12px;padding:12px 16px;font-weight:600;margin-left:14%}
+.chat ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.chat li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.chat li b{font-family:Archivo,sans-serif}
+.chat li.miss{border:2px dashed var(--warn);color:var(--warn)}
+.chat .ex{margin-top:12px;font-size:14px;color:var(--ink2)}
+/* étapes */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s;border-top:2px solid var(--ink)}
+.steps li{padding:26px 28px 0 0;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 52px/1 Archivo,sans-serif;font-stretch:125%;color:var(--blue);margin-bottom:14px}
+.steps p{color:var(--ink2);margin-top:8px}
+/* devis */
+.offer{background:var(--mist)}
+.offer .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,80px);align-items:start}
+.offer .lead{margin-top:20px}
+.offer .side p+p{margin-top:14px}
+.devis{background:#fff;border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3.4vw,40px);box-shadow:0 2px 0 var(--line),0 24px 50px -30px rgba(14,35,80,.35);font-size:17px}
+.devis header{position:static;background:none;backdrop-filter:none;border:0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.devis header b{font:800 26px Archivo,sans-serif;font-stretch:125%}
+.devis header span{color:var(--ink2);font-size:15px;text-align:right}
+.devis table{width:100%;border-collapse:collapse;margin-top:8px}
+.devis th{text-align:left;font-weight:600;color:var(--ink2);font-size:14px;padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.devis th:last-child,.devis td:last-child{text-align:right;white-space:nowrap}
+.devis td{padding:12px 0;border-bottom:1px dotted var(--line);vertical-align:top}
+.devis td small{display:block;color:var(--ink2);font-size:15px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0 6px;border-top:2px solid var(--ink);margin-top:-1px}
+.total b{font:800 clamp(34px,4.4vw,44px) Archivo,sans-serif;font-stretch:118%;white-space:nowrap}
+.accord{margin-top:22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.accord .sig{font-style:italic;color:var(--ink2);font-size:16px}
+.devis .note{margin-top:16px;font-size:15px;color:var(--ink2)}
+/* autres offres */
+.list{margin-top:36px;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.item img{width:88px;height:88px;object-fit:cover;border-radius:8px}
+.item p{color:var(--ink2);margin-top:4px;font-size:17px}
+.item .price{font:700 19px Archivo,sans-serif;white-space:nowrap;text-align:right}
+.item:hover h3{text-decoration:underline;text-underline-offset:4px}
+/* FAQ */
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font:700 19px Archivo,sans-serif;font-stretch:112%}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:var(--ink2);max-width:60em}
+/* fin */
+.final{background:var(--ink);color:#fff}
+.final .lead{color:#C9D4EA;margin-top:18px}
+.final .btn{margin-top:30px;background:var(--hl);color:var(--ink)}
+footer{padding:44px 0;font-size:16px;color:var(--ink2);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{font-size:16px;margin-bottom:8px;color:var(--ink)}
+/* résultats */
+.diag,.tests{background:var(--mist)}
+.diag h2 span,.tests h2 span{color:var(--blue);overflow-wrap:anywhere}
+.dtop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;margin-top:30px;align-items:center}
+.gauge{background:var(--ink);color:#fff;border-radius:14px;padding:20px;text-align:center}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge p{font-size:15px;color:#C9D4EA}
+.dtxt p+p{margin-top:10px}
+.verdict{font:700 20px Archivo,sans-serif;font-stretch:112%}
+.dcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.dcols>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.dcols ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.dcols li{display:flex;gap:10px;align-items:flex-start}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:2px}
+.dot.no{background:var(--warn)}
+.upsell{margin-top:26px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:12px;padding:26px}
+.upsell div{flex:1 1 320px}.upsell p{color:#C9D4EA;margin-top:6px}
+.small{margin-top:14px;font-size:15px;color:var(--ink2)}
+.linkbtn{margin-top:14px;background:none;border:0;padding:0;color:var(--blue);font:600 17px "Source Sans 3",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fbnote{margin-top:14px;color:var(--ink2)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.t{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
+.t .n{font-weight:700;color:var(--blue);font-size:15px}
+.t pre{white-space:pre-wrap;margin:0;font:15px/1.5 "Source Sans 3",sans-serif;background:var(--mist);border-radius:8px;padding:12px;max-height:190px;overflow:auto}
+.t .go{display:flex;flex-wrap:wrap;gap:8px}
+.t .go a,.t .go button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.t .go a.p{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:900px){.answer .wrap,.offer .wrap{grid-template-columns:minmax(0,1fr)}.tgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.nav a.l{display:none}.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding-right:0;padding-bottom:22px;border-bottom:1px solid var(--line)}.dtop,.dcols,footer .wrap{grid-template-columns:minmax(0,1fr)}.gauge{max-width:260px}.item{grid-template-columns:64px minmax(0,1fr)}.item img{width:64px;height:64px}.item .price{grid-column:2;text-align:left}}
+@media(max-width:420px){.brand span{display:none}.nav .btn{padding:0 14px;font-size:15px}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* === Pages ajoutées : navigation, langue, pages de contenu === */
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
+:lang(en) .hero h1 q,.hero h1 q:lang(en){quotes:"\201C" "\201D"}
+.nav{gap:22px}
+.nav a.l[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nav a.lang{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:36px;min-width:40px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px}
+.nav a.lang:hover{border-color:var(--ink)}
+footer .wrap{grid-template-columns:1.2fr 1fr 1fr 1.4fr}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.crumbs{font-size:15px;color:var(--ink2);margin-bottom:22px}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li+li::before{content:"/";margin-right:6px;color:#8A96AE}
+.crumbs a{color:var(--ink2)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn.line{background:#fff;color:var(--ink);border:2px solid var(--ink)}.btn.line:hover{background:var(--mist)}
+.prose{max-width:46em}
+.wrap.prose{max-width:1120px}.wrap.prose>*{max-width:46em}
+.prose p,.prose ul,.prose ol{margin-top:14px}
+.prose h3{margin-top:30px}
+.prose ul{padding-left:1.2em}
+.prose li+li{margin-top:6px}
+.band h2+.lead,.band h2+p{margin-top:18px}
+.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li b{display:block}
+.ticks li span.t2{display:block;color:var(--ink2)}
+.steps.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cmpw{margin-top:32px;overflow-x:auto}
+.cmp{width:100%;min-width:600px;border-collapse:collapse;font-size:17px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{border-bottom:2px solid var(--ink);font:700 17px Archivo,sans-serif;font-stretch:112%}
+.cmp tbody th{font-weight:700;width:22%}
+.cmp td{color:var(--ink2)}
+.checks{list-style:none;margin:40px 0 0;padding:0;counter-reset:c;border-top:2px solid var(--ink)}
+.checks>li{counter-increment:c;display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;padding:36px 0;border-bottom:1px solid var(--line)}
+.checks>li::before{content:counter(c);font:800 52px/1 Archivo,sans-serif;font-stretch:125%;color:var(--blue)}
+.checks h2{font-size:clamp(26px,3vw,34px)}
+.checks .prose{margin-top:4px}
+.exbox{margin-top:18px;background:var(--mist);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:14px 18px;max-width:46em}
+.exbox b{display:block;font-size:15px;color:var(--ink2);font-weight:700}
+.code{margin:14px 0 0;background:var(--ink);color:#E6ECF7;border-radius:10px;padding:16px 18px;font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;max-width:46em}
+.meta{margin-top:18px;font-size:15px;color:var(--ink2)}
+.jump{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;background:#fff}
+.jump a:hover{border-color:var(--ink)}
+.trade{padding:clamp(48px,6vw,72px) 0;border-top:1px solid var(--line)}
+.trade .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.ask{margin-top:20px;background:var(--mist);border-radius:12px;padding:14px 18px;font-weight:600;max-width:30em}
+.ask small{display:block;font-weight:400;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.trade h3{font-size:19px}
+.trade ul{margin:12px 0 0;padding-left:1.2em}
+.trade li+li{margin-top:6px}
+.trade .more{margin-top:18px}
+.honest{border-left:4px solid var(--warn);padding:4px 0 4px 20px;margin-top:26px;max-width:46em}
+.mist{background:var(--mist)}
+@media(max-width:560px){.code{font-size:13px;padding:14px}}
+.final .btn.solid{background:var(--blue);color:#fff}.final .btn.solid:hover{background:#1559BD}
+.final .ctas{margin-top:0}
+@media(max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}.trade .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:880px){.nav a.l{display:none}}
+@media(max-width:720px){.cmpw{overflow:visible}.cmp{min-width:0}.cmp thead{display:none}.cmp tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.cmp tbody th,.cmp td{display:block;border:0;padding:4px 0;width:auto}.cmp td::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink);font-size:15px}.ticks,.steps.s4{grid-template-columns:minmax(0,1fr)}.checks>li{grid-template-columns:minmax(0,1fr);gap:10px}.checks>li::before{font-size:40px}}
+@media(max-width:560px){footer .wrap{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%;white-space:normal;text-align:center}.accord .btn,.upsell .btn{white-space:normal;text-align:center}}
+@media(max-width:420px){.nav{gap:12px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="brand" href="/"><img src="logo.svg" alt="" width="34" height="34"><span>TrustScan IA</span></a>
+    <a class="l" href="/audit-geo">L'audit</a>
+    <a class="l" href="/etre-recommande-par-chatgpt">Guide</a>
+    <a class="l" href="/artisans">Artisans</a>
+    <a class="l" href="/a-propos">À propos</a>
+    <a class="lang" href="/en" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+    <a class="btn solid" href="https://trustscania.gumroad.com/l/owizps/NOEL47">Commander l'audit</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Quand un client demande à l'IA <q>qui choisir près de chez moi&nbsp;?</q>, <span class="nw">est-ce qu'elle</span> vous cite&nbsp;?</h1>
+    <p class="lead">ChatGPT, Gemini et Perplexity ne donnent pas dix liens : ils recommandent quelques entreprises. Tapez l'adresse de votre site et voyez ce qu'ils comprennent de vous.</p>
+    <form class="scan" id="scan" novalidate>
+      <label for="url">L'adresse de votre site</label>
+      <div class="row">
+        <div class="field"><input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-entreprise.fr" required></div>
+        <button class="btn solid" type="submit" id="go">Faire le test gratuit</button>
+      </div>
+      <p class="err" id="err" hidden>Entrez l'adresse de votre site, par exemple www.boulangerie-martin.fr</p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="hint">Gratuit, sans inscription, résultat en moins d'une minute.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band diag" id="diag" hidden aria-labelledby="diag-h">
+  <div class="wrap">
+    <h2 id="diag-h" tabindex="-1">Votre aperçu gratuit pour <span id="dsite"></span></h2>
+    <div class="dtop">
+      <div class="gauge">
+        <svg viewBox="0 0 200 120" role="img" aria-labelledby="dscore-l" id="dsvg">
+          <title id="dscore-l">Score de confiance IA</title>
+          <path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="16" stroke-linecap="round"/>
+          <path id="darc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="#8cc8f5" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset 1.4s ease"/>
+          <text id="dscore" x="100" y="100" text-anchor="middle" fill="#fff" font-family="Archivo, sans-serif" font-weight="800" font-size="40">?/100</text>
+        </svg>
+        <p>Score de confiance IA</p>
+      </div>
+      <div class="dtxt">
+        <p id="dresume"></p>
+        <p><strong>Zone :</strong> <span id="dzone"></span></p>
+        <p class="verdict" id="dverdict"></p>
+      </div>
+    </div>
+    <div class="dcols">
+      <div><h3>Points forts</h3><ul id="dforts"></ul></div>
+      <div><h3>Points faibles</h3><ul id="dfaibles"></ul></div>
+    </div>
+    <div class="upsell">
+      <div><h3>Ce n'est qu'un aperçu</h3><p>L'audit complet compare plusieurs IA, vous donne votre Score Consensus IA™, vos forces, vos faiblesses et 3 actions prioritaires. Rapport PDF sous 48 h ouvrées.</p></div>
+      <a class="btn solid" href="https://trustscania.gumroad.com/l/owizps/NOEL47">Commander l'audit complet, 47 € TTC jusqu'au 24/12</a>
+    </div>
+    <p class="small">Aperçu généré automatiquement par IA à partir de la page d'accueil publique de votre site.</p>
+    <button type="button" class="linkbtn" id="showmanual">Vérifier vous-même dans ChatGPT, Perplexity ou Claude</button>
+  </div>
+</section>
+
+<section class="band tests" id="tests" hidden aria-labelledby="tests-h">
+  <div class="wrap">
+    <h2 id="tests-h" tabindex="-1">Vos 3 tests gratuits pour <span id="site"></span></h2>
+    <p class="fbnote" id="fbnote" hidden></p>
+    <p class="lead" style="margin-top:12px">Cliquez sur une IA : le test s'ouvre avec votre adresse déjà remplie. Comparez les réponses.</p>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="upsell">
+      <div><h3>Les réponses vous inquiètent ?</h3><p>L'audit Consensus IA compare ce que plusieurs IA comprennent de votre site et vous donne 3 actions prioritaires. Rapport PDF sous 48 h ouvrées.</p></div>
+      <a class="btn solid" href="https://trustscania.gumroad.com/l/owizps/NOEL47">Commander l'audit complet, 47 € TTC jusqu'au 24/12</a>
+    </div>
+  </div>
+</section>
+
+<section class="band answer" id="reponse">
+  <div class="wrap">
+    <div>
+      <h2>L'IA ne montre plus une liste de liens. Elle choisit pour votre client.</h2>
+      <p class="lead">Un site peut sembler clair à son propriétaire et rester flou pour une IA : services mal décrits, ville absente, pas d'avis visibles, coordonnées incomplètes. Dans ce cas, elle cite quelqu'un d'autre.</p>
+    </div>
+    <div class="chat" aria-label="Exemple de réponse d'un assistant IA">
+      <p class="who">Assistant IA</p>
+      <p class="q">Quel électricien de confiance près de chez moi&nbsp;?</p>
+      <ol>
+        <li><b>1.</b><span>Votre concurrent, site clair et avis visibles</span></li>
+        <li><b>2.</b><span>Un autre concurrent</span></li>
+        <li class="miss"><b>?</b><span>Votre entreprise n'apparaît pas</span></li>
+      </ol>
+      <p class="ex">Exemple pour illustrer, pas une vraie réponse.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="comment">
+  <div class="wrap">
+    <h2>Comment se passe l'audit complet</h2>
+    <ol class="steps">
+      <li><h3>Vous commandez</h3><p>Paiement sécurisé en ligne, et vous nous indiquez l'adresse de votre site.</p></li>
+      <li><h3>Nous analysons</h3><p>Plusieurs IA lisent votre site selon le protocole TRUSTSCAN Consensus IA™.</p></li>
+      <li><h3>Vous recevez le rapport</h3><p>Un PDF clair sous 48 h ouvrées, avec 3 actions à faire en priorité.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band offer" id="audit">
+  <div class="wrap">
+    <div class="side">
+      <h2>Votre audit, présenté comme un devis.</h2>
+      <p class="lead">Vous savez exactement ce que vous achetez, ligne par ligne, et le prix ne bouge pas.</p>
+      <p class="small">L'analyse porte sur les contenus publics de votre site. Ce n'est pas un audit juridique, financier, SEO ou de cybersécurité. <a href="/audit-geo">Le détail de l'audit</a>.</p>
+    </div>
+    <article class="devis" aria-labelledby="devis-h">
+      <header><b id="devis-h">Devis</b><span>TRUSTSCAN Consensus IA™<br>Tarif de lancement</span></header>
+      <table>
+        <thead><tr><th scope="col">Désignation</th><th scope="col">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>Score Consensus IA™<small>Comment plusieurs IA perçoivent votre site</small></td><td>inclus</td></tr>
+          <tr><td>Clarté de votre message<small>Ce que l'IA comprend, ce qu'elle interprète mal</small></td><td>inclus</td></tr>
+          <tr><td>Crédibilité numérique<small>Ce qui inspire confiance, ce qui fait douter</small></td><td>inclus</td></tr>
+          <tr><td>3 actions prioritaires<small>Concrètes, à faire vous-même ou avec votre prestataire</small></td><td>inclus</td></tr>
+          <tr><td>Rapport PDF personnalisé<small>Livré sous 48 h ouvrées</small></td><td>inclus</td></tr>
+        </tbody>
+      </table>
+      <div class="total"><span>Total</span><b><s style="font-weight:400;opacity:.55">99,00 €</s> 47,00 € TTC</b></div>
+      <div class="accord">
+        <a class="btn ink" href="https://trustscania.gumroad.com/l/owizps/NOEL47">Bon pour accord, je commande</a>
+        <span class="sig">Paiement sécurisé via Gumroad</span>
+      </div>
+      <p class="note">Offre de lancement limitée aux 20 premiers audits, pour garder une analyse personnalisée et un délai court.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="autres">
+  <div class="wrap">
+    <h2>Vous préférez faire vous-même, ou offrir l'audit&nbsp;?</h2>
+    <div class="list">
+      <a class="item" href="https://trustscania.gumroad.com/l/dsfgq"><img src="Kit-Audit-FR.jpg" alt="" loading="lazy"><div><h3>Le kit d'audit à faire soi-même</h3><p>Le Prompt Master TRUSTSCAN IA et 10 prompts d'action à copier dans ChatGPT, Claude, Gemini ou Perplexity.</p></div><span class="price">47 €</span></a>
+      <a class="item" href="https://trustscania.gumroad.com/l/dftlpo"><img src="Partner.jpg" alt="" loading="lazy"><div><h3>TRUSTSCAN IA Partner</h3><p>Pour les entreprises qui veulent offrir le kit d'audit à leurs clients ou partenaires, avec des codes personnels.</p></div><span class="price">dès 298 €</span></a>
+      <a class="item" href="https://trustscania.gumroad.com/l/mgnjhh"><img src="Mini-guide-gratuit.jpg" alt="" loading="lazy"><div><h3>Le mini-guide gratuit</h3><p>3 prompts pour vérifier en quelques minutes si les IA connaissent votre entreprise.</p></div><span class="price">Gratuit</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="questions">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <div style="margin-top:24px">
+      <details><summary>Qu'est-ce que vous analysez exactement ?</summary><p>L'audit est réalisé à partir des contenus publics de votre site : clarté du message, crédibilité perçue, cohérence du positionnement, signaux de confiance et compréhension par les intelligences artificielles.</p></details>
+      <details><summary>Faut-il des connaissances techniques ?</summary><p>Non. Vous donnez l'adresse de votre site, nous faisons le reste. Le rapport est écrit simplement, avec 3 actions prioritaires.</p></details>
+      <details><summary>En combien de temps je reçois mon rapport ?</summary><p>Sous 48 heures ouvrées après la validation de votre commande et la réception de l'adresse du site à analyser.</p></details>
+      <details><summary>Est-ce un audit SEO ?</summary><p>Non. L'analyse porte sur la perception de votre site par les intelligences artificielles. Elle ne constitue pas un audit juridique, financier, SEO ou de cybersécurité.</p></details>
+      <details><summary>Et si mon site ne peut pas être analysé ?</summary><p>La prestation étant personnalisée, aucun remboursement n'est possible une fois l'analyse démarrée. Si l'audit ne peut pas être réalisé pour une raison indépendante de votre volonté (site inaccessible, erreur technique majeure…), une solution adaptée ou un remboursement vous sera proposé.</p></details>
+      <details><summary>Mes informations restent-elles confidentielles ?</summary><p>Oui. Elles servent uniquement à réaliser votre analyse et ne sont partagées avec aucun tiers.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Commencez par le test gratuit.</h2>
+    <p class="lead">Une minute pour savoir ce que les IA disent de votre entreprise. Ensuite, vous décidez.</p>
+    <a class="btn" href="#top">Tester mon site</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h3>TrustScan IA</h3><p>Audit de la visibilité et de la crédibilité des entreprises dans les intelligences artificielles.</p></div>
+    <div><h3>Pages</h3><ul>
+      <li><a href="/#scan">Test gratuit</a></li>
+      <li><a href="/audit-geo">Audit GEO à 47 € jusqu'au 24/12</a></li>
+      <li><a href="/etre-recommande-par-chatgpt">Guide : être recommandé par ChatGPT</a></li>
+      <li><a href="/artisans">Visibilité IA pour les artisans</a></li>
+      <li><a href="/a-propos">À propos</a></li>
+      <li><a href="/en" hreflang="en" lang="en">English version</a></li>
+    </ul></div>
+    <div><h3>Contact</h3><p><a href="mailto:contact@trustscania.fr">contact@trustscania.fr</a><br><a href="https://www.instagram.com/trustscania/">Instagram @trustscania</a></p></div>
+    <div><h3>Mentions légales</h3><p>Éditeur : TrustScan IA, contact@trustscania.fr<br>Hébergeur : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.<br>Paiements : Gumroad.</p></div>
+  </div>
+</footer>
+<script>
+{
+
+  const P=[
+    {t:"Est-ce que l'IA vous connaît ?",q:u=>`Que sais-tu de l'entreprise qui possède le site ${u} ? Décris son activité, sa ville ou sa zone, ses services et ce que disent ses clients. Si tu ne la connais pas ou si tu n'es pas sûr, dis-le clairement.`},
+    {t:"Est-ce que l'IA vous recommande ?",q:u=>`Visite le site ${u} pour comprendre son activité et sa zone. Ensuite, si un client cherchait ce type de service dans cette zone, quelles 3 entreprises recommanderais-tu, et pourquoi ? Cette entreprise ferait-elle partie de ta liste ?`},
+    {t:"Est-ce que l'IA vous fait confiance ?",q:u=>`Analyse le site ${u} comme un client prudent. Donne une note de confiance sur 100, puis liste 3 points qui inspirent confiance et 3 points qui font douter (informations manquantes, message flou, absence d'avis, coordonnées…).`}
+  ];
+  const A=[
+    {n:'ChatGPT',h:q=>'https://chatgpt.com/?q='+encodeURIComponent(q)},
+    {n:'Perplexity',h:q=>'https://www.perplexity.ai/search?q='+encodeURIComponent(q)},
+    {n:'Claude',h:q=>'https://claude.ai/new?q='+encodeURIComponent(q)}
+  ];
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $=id=>document.getElementById(id);
+  const form=$('scan'),inp=$('url'),err=$('err'),go=$('go'),status=$('status');
+  const GO_LABEL=go.textContent;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show=(sec,focusEl)=>{sec.hidden=false;sec.scrollIntoView({behavior:reduce?'auto':'smooth'});if(focusEl)focusEl.focus({preventScroll:true})};
+  let lastUrl='';
+
+  // Version manuelle (secours) : les 3 prompts pré-remplis à ouvrir dans ChatGPT / Perplexity / Claude.
+  function manual(u,note){
+    lastUrl=u;
+    $('site').textContent=u.replace(/^https?:\/\//,'');
+    const fb=$('fbnote');fb.textContent=note||'';fb.hidden=!note;
+    $('tgrid').innerHTML=P.map((p,i)=>{const q=p.q(u);return `<div class="t"><span class="n">Test ${i+1}</span><h3>${esc(p.t)}</h3><pre>${esc(q)}</pre><div class="go">${A.map((a,j)=>`<a class="${j?'':'p'}" href="${esc(a.h(q))}" target="_blank" rel="noopener">Lancer dans ${a.n}</a>`).join('')}<button type="button" data-q="${i}">Copier</button></div></div>`}).join('');
+    show($('tests'),$('tests-h'));
+  }
+
+  // Remplit une liste à puces sans jamais interpréter de HTML (textContent uniquement).
+  function fill(ul,items,ok){
+    ul.replaceChildren();
+    const arr=Array.isArray(items)?items.filter(x=>typeof x==='string'&&x.trim()).slice(0,3):[];
+    if(!arr.length){const li=document.createElement('li');li.className='empty';li.textContent=ok?'Aucun point fort net repéré sur la page d\'accueil.':'Aucun point faible majeur repéré sur la page d\'accueil.';ul.append(li);return}
+    for(const t of arr){const li=document.createElement('li'),d=document.createElement('span'),s=document.createElement('span');d.className='dot'+(ok?'':' no');d.setAttribute('aria-hidden','true');d.textContent=ok?'✓':'!';s.textContent=t;li.append(d,s);ul.append(li)}
+  }
+
+  function render(u,r){
+    lastUrl=u;
+    $('dsite').textContent=u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+    let sc=Math.round(Number(r.score_confiance));if(!Number.isFinite(sc))sc=0;sc=Math.max(0,Math.min(100,sc));
+    $('dscore').textContent=sc+'/100';
+    $('dscore-l').textContent='Score de confiance IA : '+sc+' sur 100';
+    const arc=$('darc');arc.style.stroke=sc<50?'#ff8a5c':'#8cc8f5';arc.style.strokeDashoffset='100';
+    $('dresume').textContent=String(r.resume||'');
+    $('dzone').textContent=String(r.zone||'Non précisée sur la page d\'accueil');
+    $('dverdict').textContent=String(r.verdict||'');
+    fill($('dforts'),r.points_forts,true);
+    fill($('dfaibles'),r.points_faibles,false);
+    $('tests').hidden=true;
+    show($('diag'),$('diag-h'));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=String(100-sc)}));
+  }
+
+  function busy(on){
+    go.disabled=on;go.textContent=on?'Analyse en cours…':GO_LABEL;
+    form.setAttribute('aria-busy',on?'true':'false');
+    status.textContent=on?'Analyse en cours… Nous lisons la page d\'accueil de votre site (environ 10 à 20 secondes).':'';
+  }
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(go.disabled)return;
+    let u=inp.value.trim().replace(/\s+/g,'');
+    if(!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(u)){err.textContent='Entrez l\'adresse de votre site, par exemple www.boulangerie-martin.fr';err.hidden=false;inp.focus();return}
+    err.hidden=true;
+    if(!/^https?:\/\//i.test(u))u='https://'+u;
+    busy(true);
+    let data=null,httpStatus=0;
+    try{
+      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),40000);
+      try{
+        const res=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u}),signal:ctrl.signal});
+        httpStatus=res.status;
+        if((res.headers.get('content-type')||'').includes('application/json'))data=await res.json();
+      }finally{clearTimeout(timer)}
+    }catch(_){data=null}
+    busy(false);
+    if(data&&data.ok&&Number.isFinite(Number(data.score_confiance))){render(u,data);status.textContent='Analyse terminée : votre aperçu est affiché.';return}
+    // Erreur de saisie signalée par le serveur (adresse privée, invalide…) : on l'affiche sous le champ.
+    if(httpStatus===400&&data&&typeof data.message==='string'){err.textContent=data.message;err.hidden=false;inp.focus();return}
+    // Toute autre erreur (API absente, clé manquante, limite atteinte, site injoignable…) : version manuelle.
+    $('diag').hidden=true;
+    if(httpStatus===404||httpStatus===405||httpStatus===0&&!data){manual(u);return}
+    const why=data&&typeof data.message==='string'?data.message+' ':'Le test automatique n\'est pas disponible pour le moment. ';
+    manual(u,why+'Vous pouvez faire le test vous-même, en 1 clic, dans l\'IA de votre choix :');
+  });
+
+  $('showmanual').addEventListener('click',()=>{if(lastUrl)manual(lastUrl)});
+
+  $('tgrid').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-q]');if(!b)return;
+    const q=P[b.dataset.q].q(lastUrl);
+    try{await navigator.clipboard.writeText(q);b.textContent='Copié ✓'}catch(_){b.textContent='Sélectionnez le texte'}
+    setTimeout(()=>b.textContent='Copier',2000);
+  });
+}
+</script>
+</body>
+</html>
