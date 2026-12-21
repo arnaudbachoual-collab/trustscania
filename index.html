@@ -178,6 +178,13 @@ footer h3{font-size:16px;margin-bottom:8px;color:var(--ink)}
 .t .go{display:flex;flex-wrap:wrap;gap:8px}
 .t .go a,.t .go button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .t .go a.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.aipick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.aipick button{min-height:52px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 17px "Source Sans 3",sans-serif;cursor:pointer}
+.aipick button:hover{border-color:var(--ink)}
+.aipick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ainote{margin-top:12px;font-size:16px;color:var(--ink2)}
+.t .go a.p{min-height:50px;font-size:16px}
+@media(max-width:560px){.aipick button{flex:1 1 calc(50% - 10px)}}
 @media(max-width:900px){.answer .wrap,.offer .wrap{grid-template-columns:minmax(0,1fr)}.tgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.nav a.l{display:none}.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding-right:0;padding-bottom:22px;border-bottom:1px solid var(--line)}.dtop,.dcols,footer .wrap{grid-template-columns:minmax(0,1fr)}.gauge{max-width:260px}.item{grid-template-columns:64px minmax(0,1fr)}.item img{width:64px;height:64px}.item .price{grid-column:2;text-align:left}}
 @media(max-width:420px){.brand span{display:none}.nav .btn{padding:0 14px;font-size:15px}.row .btn{width:100%}}
@@ -314,7 +321,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   <div class="wrap">
     <h2 id="tests-h" tabindex="-1">Vos 3 tests gratuits pour <span id="site"></span></h2>
     <p class="fbnote" id="fbnote" hidden></p>
-    <p class="lead" style="margin-top:12px">Cliquez sur une IA : le test s'ouvre avec votre adresse déjà remplie. Comparez les réponses.</p>
+    <p class="lead" style="margin-top:12px">Choisissez votre IA, puis lancez les 3 tests : chaque question s'ouvre avec l'adresse de votre site déjà remplie.</p>
+    <div class="aipick" id="aipick" role="group" aria-label="Votre IA"></div>
+    <p class="ainote" id="ainote" hidden>Gemini ne remplit pas la question tout seul : en cliquant, elle est copiée, il suffit de la coller dans Gemini (appui long ou Ctrl+V).</p>
     <div class="tgrid" id="tgrid"></div>
     <div class="upsell">
       <div><h3>Les réponses vous inquiètent ?</h3><p>L'audit complet TRUSTSCAN IA vous montre ce que l'IA comprend de votre site et vous donne 10 prompts d'action pour le corriger vous-même.</p><p class="small">En option : l'audit TRUSTSCAN Consensus IA™ réalisé par notre équipe, rapport PDF sous 48 h ouvrées, 99 € TTC. <a href="#audit">Voir le détail</a></p></div>
@@ -441,9 +450,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   ];
   const A=[
     {n:'ChatGPT',h:q=>'https://chatgpt.com/?q='+encodeURIComponent(q)},
+    {n:'Claude',h:q=>'https://claude.ai/new?q='+encodeURIComponent(q)},
+    {n:'Gemini',h:()=>'https://gemini.google.com/app',copy:true},
     {n:'Perplexity',h:q=>'https://www.perplexity.ai/search?q='+encodeURIComponent(q)},
-    {n:'Claude',h:q=>'https://claude.ai/new?q='+encodeURIComponent(q)}
+    {n:'Google Mode IA',h:q=>'https://www.google.com/search?udm=50&q='+encodeURIComponent(q)}
   ];
+  let ai=0;try{const v=parseInt(localStorage.getItem('ts_ai'),10);if(v>=0&&v<A.length)ai=v}catch(_){}
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id);
   const form=$('scan'),inp=$('url'),err=$('err'),go=$('go'),status=$('status');
@@ -452,12 +464,26 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   const show=(sec,focusEl)=>{sec.hidden=false;sec.scrollIntoView({behavior:reduce?'auto':'smooth'});if(focusEl)focusEl.focus({preventScroll:true})};
   let lastUrl='';
 
-  // Version manuelle (secours) : les 3 prompts pré-remplis à ouvrir dans ChatGPT / Perplexity / Claude.
+  function renderPick(){
+    $('aipick').innerHTML=A.map((a,j)=>`<button type="button" data-ai="${j}" aria-pressed="${j===ai}">${esc(a.n)}</button>`).join('');
+    const n=$('ainote');n.textContent=n.dataset.t||(n.dataset.t=n.textContent);n.hidden=!A[ai].copy;
+  }
+  function renderTests(){
+    const a=A[ai];
+    $('tgrid').innerHTML=P.map((p,i)=>{const q=p.q(lastUrl);return `<div class="t"><span class="n">Test ${i+1}</span><h3>${esc(p.t)}</h3><pre>${esc(q)}</pre><div class="go"><a class="p" href="${esc(a.h(q))}" target="_blank" rel="noopener" data-run="${i}">Lancer dans ${esc(a.n)}</a><button type="button" data-q="${i}">Copier</button></div></div>`}).join('');
+  }
+  $('aipick').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-ai]');if(!b)return;
+    ai=+b.dataset.ai;try{localStorage.setItem('ts_ai',String(ai))}catch(_){}
+    renderPick();renderTests();
+  });
+
+  // Version manuelle (secours) : le visiteur choisit son IA, puis lance les 3 prompts pré-remplis.
   function manual(u,note){
     lastUrl=u;
     $('site').textContent=u.replace(/^https?:\/\//,'');
     const fb=$('fbnote');fb.textContent=note||'';fb.hidden=!note;
-    $('tgrid').innerHTML=P.map((p,i)=>{const q=p.q(u);return `<div class="t"><span class="n">Test ${i+1}</span><h3>${esc(p.t)}</h3><pre>${esc(q)}</pre><div class="go">${A.map((a,j)=>`<a class="${j?'':'p'}" href="${esc(a.h(q))}" target="_blank" rel="noopener">Lancer dans ${a.n}</a>`).join('')}<button type="button" data-q="${i}">Copier</button></div></div>`}).join('');
+    renderPick();renderTests();
     show($('tests'),$('tests-h'));
   }
 
@@ -523,6 +549,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   $('showmanual').addEventListener('click',()=>{if(lastUrl)manual(lastUrl)});
 
   $('tgrid').addEventListener('click',async e=>{
+    const r=e.target.closest('a[data-run]');
+    if(r&&A[ai].copy){
+      try{await navigator.clipboard.writeText(P[r.dataset.run].q(lastUrl));const n=$('ainote');n.textContent='Question copiée : collez-la dans Gemini';n.hidden=false}catch(_){}
+      return;
+    }
     const b=e.target.closest('button[data-q]');if(!b)return;
     const q=P[b.dataset.q].q(lastUrl);
     try{await navigator.clipboard.writeText(q);b.textContent='Copié ✓'}catch(_){b.textContent='Sélectionnez le texte'}
