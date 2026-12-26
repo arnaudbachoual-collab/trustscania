@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /qg
+Disallow: /api/
 
 Sitemap: https://trustscania.fr/sitemap.xml

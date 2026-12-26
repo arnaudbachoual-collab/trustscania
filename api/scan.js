@@ -4,6 +4,7 @@
 // La clé est lue dans la variable d'environnement ANTHROPIC_API_KEY (réglée dans Vercel).
 const dns = require('dns').promises;
 const net = require('net');
+const { addEvent } = require('./_journal');
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_PAGE_BYTES = 600 * 1024;
@@ -167,6 +168,7 @@ module.exports = async (req, res) => {
     }
     const arr = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').map(x => x.slice(0, 200)).slice(0, 3);
     console.log('scan', u.hostname, Math.round(Number(out.score_confiance)));
+    try { await addEvent('audit', 'Test gratuit de ' + u.hostname.replace(/^www\./, '') + ' : ' + Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))) + '/100', { type: 'scan' }); } catch (e) { console.error('journal', e && e.message); }
     return json(res, 200, {
       ok: true,
       score_confiance: Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))),
