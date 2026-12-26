@@ -1,6 +1,6 @@
 # TrustScan IA
 
-> TrustScan IA (aussi appelé TrustScania) vérifie ce que les assistants IA (ChatGPT, Gemini, Claude, Perplexity) comprennent du site d'une entreprise : clarté du message, crédibilité, cohérence des informations. Service français, destiné aux artisans, commerçants, indépendants et PME. Il ne garantit pas qu'une IA recommandera une entreprise : il aide à rendre le site lisible et compréhensible par les IA.
+> TrustScan IA (aussi appelé TrustScania) vérifie ce que les assistants IA (ChatGPT, Gemini, Claude, Perplexity) comprennent du site d'une entreprise : clarté du message, crédibilité, cohérence des informations. Service français 100 % en ligne, destiné aux entreprises (PME, indépendants, commerçants) et aux agences marketing, SEO et cabinets d'audit qui veulent proposer l'audit à leurs clients. Il ne garantit pas qu'une IA recommandera une entreprise : il aide à rendre le site lisible et compréhensible par les IA.
 
 TrustScania n'a aucun lien avec l'application québécoise TrustScan IA consacrée à la vérification des informations.
 
@@ -9,6 +9,7 @@ TrustScania n'a aucun lien avec l'application québécoise TrustScan IA consacr�
 - [Accueil et test gratuit](https://trustscania.fr/) : on tape l'adresse de son site, résultat en moins d'une minute.
 - [Audit GEO et visibilité IA à 47 € jusqu'au 31 décembre](https://trustscania.fr/audit-geo) : contenu de l'audit, déroulement, comparaison avec un audit SEO, questions fréquentes.
 - [Guide : être recommandé par ChatGPT, 7 vérifications](https://trustscania.fr/etre-recommande-par-chatgpt) : services, ville et zone, coordonnées identiques, fiche Google Business Profile, avis clients réels, page à propos et données structurées, robots.txt et contenu lisible sans JavaScript.
+- [Offre agences](https://trustscania.fr/agences) : audit de visibilité IA en marque blanche (packs de 10 ou 50 audits) ou réalisé par TrustScan IA.
 - [Visibilité IA pour les artisans](https://trustscania.fr/artisans) : plombier, électricien, boulanger, garagiste, coiffeur, menuisier.
 - [À propos](https://trustscania.fr/a-propos) : méthode, engagement d'honnêteté, contact.
 

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://trustscania.fr/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://trustscania.fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://trustscania.fr/en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trustscania.fr/"/>
@@ -20,6 +20,10 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://trustscania.fr/etre-recommande-par-chatgpt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://trustscania.fr/en-get-recommended-by-chatgpt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trustscania.fr/etre-recommande-par-chatgpt"/>
+  </url>
+  <url>
+    <loc>https://trustscania.fr/agences</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://trustscania.fr/artisans</loc>

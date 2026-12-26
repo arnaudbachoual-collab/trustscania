@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://trustscania.fr/#org","name":"TrustScan IA","alternateName":"TrustScania","url":"https://trustscania.fr/","logo":"https://trustscania.fr/favicon.png","email":"contact@trustscania.fr","sameAs":["https://www.instagram.com/trustscania/","https://trustscania.gumroad.com/"]},
+{"@type":"Organization","@id":"https://trustscania.fr/#org","name":"TrustScan IA","alternateName":"TrustScania","url":"https://trustscania.fr/","logo":"https://trustscania.fr/favicon.png","email":"contact@trustscania.fr","description":"Service français 100 % en ligne d'audit de la visibilité des entreprises dans les assistants IA (ChatGPT, Gemini, Claude, Perplexity), pour les entreprises et les agences.","foundingDate":"2026-11","areaServed":[{"@type":"Country","name":"France"},{"@type":"City","name":"Paris"},{"@type":"AdministrativeArea","name":"Île-de-France"}],"knowsAbout":["visibilité dans les IA","GEO (Generative Engine Optimization)","audit de site"],"contactPoint":{"@type":"ContactPoint","contactType":"service client","email":"contact@trustscania.fr","availableLanguage":["fr","en"]},"sameAs":["https://www.instagram.com/trustscania/","https://trustscania.gumroad.com/"]},
 {"@type":"WebSite","@id":"https://trustscania.fr/#site","url":"https://trustscania.fr/","name":"TrustScan IA","inLanguage":"fr-FR","publisher":{"@id":"https://trustscania.fr/#org"}},
 {"@type":"Product","name":"TRUSTSCAN IA, le kit d'audit et d'optimisation IA","brand":{"@id":"https://trustscania.fr/#org"},"offers":{"@type":"Offer","price":"25","priceCurrency":"EUR","priceValidUntil":"2026-12-31","url":"https://buy.stripe.com/8x27sK2C24bGdWj5c5aAw01?prefilled_promo_code=NOEL25"}},
 {"@type":"Service","name":"Audit TRUSTSCAN Consensus IA","serviceType":"Audit de visibilité dans les intelligences artificielles","provider":{"@id":"https://trustscania.fr/#org"},"areaServed":"FR","offers":{"@type":"Offer","price":"47","priceCurrency":"EUR","priceValidUntil":"2026-12-31","url":"https://buy.stripe.com/dRmfZg4Ka0ZudWj1ZTaAw00?prefilled_promo_code=PROMO2026"}},
@@ -260,7 +260,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
     <a class="brand" href="/"><img src="logo.svg" alt="" width="34" height="34"><span>TrustScan IA</span></a>
     <a class="l" href="/audit-geo">L'audit</a>
     <a class="l" href="/etre-recommande-par-chatgpt">Guide</a>
-    <a class="l" href="/artisans">Artisans</a>
+    <a class="l" href="/agences">Agences</a>
     <a class="l" href="/a-propos">À propos</a>
     <a class="lang" href="/en" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
     <a class="btn solid" href="https://buy.stripe.com/8x27sK2C24bGdWj5c5aAw01?prefilled_promo_code=NOEL25">Commander l'audit</a>
@@ -270,7 +270,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <h1>Quand un client demande à l'IA <q>qui choisir près de chez moi&nbsp;?</q>, <span class="nw">est-ce qu'elle</span> vous cite&nbsp;?</h1>
+    <h1>Quand un client demande à l'IA <q>qui choisir&nbsp;?</q>, <span class="nw">est-ce qu'elle</span> vous cite&nbsp;?</h1>
     <p class="lead">ChatGPT, Gemini et Perplexity ne donnent pas dix liens : ils recommandent quelques entreprises. Tapez l'adresse de votre site et voyez ce qu'ils comprennent de vous.</p>
     <form class="scan" id="scan" novalidate>
       <label for="url">L'adresse de votre site</label>
@@ -278,9 +278,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
         <div class="field"><input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-entreprise.fr" required></div>
         <button class="btn solid" type="submit" id="go">Faire le test gratuit</button>
       </div>
-      <p class="err" id="err" hidden>Entrez l'adresse de votre site, par exemple www.boulangerie-martin.fr</p>
+      <p class="err" id="err" hidden>Entrez l'adresse de votre site, par exemple www.votre-entreprise.fr</p>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="hint">Gratuit, sans inscription, résultat en moins d'une minute.</p>
+      <p class="hint">Gratuit, sans inscription, résultat en moins d'une minute. <a href="/agences">Vous êtes une agence&nbsp;? Proposez l'audit à vos clients</a></p>
     </form>
   </div>
 </section>
@@ -340,7 +340,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
     </div>
     <div class="chat" aria-label="Exemple de réponse d'un assistant IA">
       <p class="who">Assistant IA</p>
-      <p class="q">Quel électricien de confiance près de chez moi&nbsp;?</p>
+      <p class="q">Quel cabinet comptable choisir pour ma PME&nbsp;?</p>
       <ol>
         <li><b>1.</b><span>Votre concurrent, site clair et avis visibles</span></li>
         <li><b>2.</b><span>Un autre concurrent</span></li>
@@ -402,6 +402,23 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   </div>
 </section>
 
+<section class="band" id="qui">
+  <div class="wrap">
+    <h2>Qui est derrière TrustScan IA&nbsp;?</h2>
+    <p class="lead">TrustScan IA, aussi appelé TrustScania, est un service français 100 % en ligne, lancé en novembre 2026. Nous auditons à distance la visibilité des entreprises dans les assistants IA, partout en France&nbsp;: Paris et l'Île-de-France comme toutes les régions.</p>
+    <p>En novembre 2026, nous avons lu les sites de <strong>41 entreprises indépendantes</strong> comme le ferait une IA&nbsp;: 13 n'affichaient aucun avis client, 13 ne disaient pas clairement où elles intervenaient.</p>
+    <p>Notre règle&nbsp;: vous dire ce que les IA comprennent vraiment de votre site, sans faux avis, sans texte caché et sans promesse de classement. <a href="/a-propos">En savoir plus sur nous</a> · <a href="mailto:contact@trustscania.fr">contact@trustscania.fr</a></p>
+  </div>
+</section>
+
+<section class="band mist" id="agences">
+  <div class="wrap">
+    <h2>Vous êtes une agence marketing, SEO ou un cabinet d'audit&nbsp;?</h2>
+    <p class="lead">Proposez l'audit de visibilité IA à vos clients, sous votre marque ou réalisé par nous. Packs à partir de 10 audits.</p>
+    <a class="btn solid" href="/agences" style="margin-top:20px">Voir l'offre agences</a>
+  </div>
+</section>
+
 <section class="band faq" id="questions">
   <div class="wrap">
     <h2>Questions fréquentes</h2>
@@ -411,6 +428,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
       <details><summary>En combien de temps je reçois mon rapport ?</summary><p>Sous 48 heures ouvrées après la validation de votre commande et la réception de l'adresse du site à analyser.</p></details>
       <details><summary>Est-ce un audit SEO ?</summary><p>Non. L'analyse porte sur la perception de votre site par les intelligences artificielles. Elle ne constitue pas un audit juridique, financier, SEO ou de cybersécurité.</p></details>
       <details><summary>Et si mon site ne peut pas être analysé ?</summary><p>La prestation étant personnalisée, aucun remboursement n'est possible une fois l'analyse démarrée. Si l'audit ne peut pas être réalisé pour une raison indépendante de votre volonté (site inaccessible, erreur technique majeure…), une solution adaptée ou un remboursement vous sera proposé.</p></details>
+      <details><summary>Je suis une agence, puis-je revendre l'audit ?</summary><p>Oui. Vous pouvez revendre l'audit sous votre marque (marque blanche) ou nous le faire réaliser sous notre nom. <a href="/agences">Voir l'offre agences</a>.</p></details>
       <details><summary>Mes informations restent-elles confidentielles ?</summary><p>Oui. Elles servent uniquement à réaliser votre analyse et ne sont partagées avec aucun tiers.</p></details>
     </div>
   </div>
@@ -521,7 +539,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
     e.preventDefault();
     if(go.disabled)return;
     let u=inp.value.trim().replace(/\s+/g,'');
-    if(!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(u)){err.textContent='Entrez l\'adresse de votre site, par exemple www.boulangerie-martin.fr';err.hidden=false;inp.focus();return}
+    if(!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(u)){err.textContent='Entrez l\'adresse de votre site, par exemple www.votre-entreprise.fr';err.hidden=false;inp.focus();return}
     err.hidden=true;
     if(!/^https?:\/\//i.test(u))u='https://'+u;
     busy(true);
