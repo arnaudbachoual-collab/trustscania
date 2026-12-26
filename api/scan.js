@@ -116,7 +116,7 @@ Réponds UNIQUEMENT avec un objet JSON valide, en français, sans texte autour :
  "verdict": "1 phrase directe : l'IA la recommanderait-elle à un client proche, et pourquoi",
  "points_forts": ["max 3 points courts et concrets"],
  "points_faibles": ["max 3 points courts et concrets"]}
-Sois honnête et précis ; n'invente rien qui n'est pas sur la page.`;
+Sois honnête, précis et bref (chaque point en moins de 20 mots) ; n'invente rien qui n'est pas sur la page.`;
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return json(res, 405, { ok: false, message: 'Méthode non autorisée.' });
@@ -150,7 +150,7 @@ module.exports = async (req, res) => {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: ctrl.signal,
         headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: 1500, messages: [{ role: 'user', content: PROMPT(page.url, p) }] })
+        body: JSON.stringify({ model: MODEL, max_tokens: 4000, messages: [{ role: 'user', content: PROMPT(page.url, p) }] })
       });
     } finally { clearTimeout(t); }
     if (!r.ok) {
