@@ -84,8 +84,9 @@ function decode(s) {
 function extract(html) {
   const pick = re => { const m = html.match(re); return m ? decode(m[1]).trim() : ''; };
   const title = pick(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const desc = pick(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)/i) ||
-    pick(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+  const metaTag = (html.match(/<meta[^>]+name=["']description["'][^>]*>/i) || [''])[0];
+  const dm = metaTag.match(/content\s*=\s*"([^"]*)"/i) || metaTag.match(/content\s*=\s*'([^']*)'/i);
+  const desc = dm ? decode(dm[1]).trim() : '';
   const ld = (html.match(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi) || [])
     .map(s => s.replace(/<[^>]+>/g, '')).join('\n').slice(0, 3000);
   const text = decode(html
