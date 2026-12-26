@@ -10,6 +10,7 @@ const MODEL = 'claude-haiku-5-5';
 const MAX_PAGE_BYTES = 600 * 1024;
 const MAX_TEXT_CHARS = 12000;
 const PER_IP_PER_HOUR = 5;
+const PROSPECT_PER_HOUR = 20; // tests lancés par Léa (prospection), affichés à son nom dans le QG
 const hits = new Map(); // limite simple par adresse IP (par instance)
 
 function json(res, status, body) {
@@ -124,19 +125,22 @@ module.exports = async (req, res) => {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return json(res, 503, { ok: false, message: 'Le test automatique est en cours d\'installation.' });
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu';
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter(t => now - t < 3600e3);
-  if (list.length >= PER_IP_PER_HOUR) return json(res, 429, { ok: false, message: 'Vous avez atteint la limite de tests gratuits pour cette heure.' });
-
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
+  const prospect = !!(body && body.via === 'prospection');
+  const note = prospect ? String(body.note || '').replace(/[<>]/g, '').slice(0, 60) : '';
+
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'inconnu';
+  const rlKey = (prospect ? 'p:' : '') + ip;
+  const now = Date.now();
+  const list = (hits.get(rlKey) || []).filter(t => now - t < 3600e3);
+  if (list.length >= (prospect ? PROSPECT_PER_HOUR : PER_IP_PER_HOUR)) return json(res, 429, { ok: false, message: 'Vous avez atteint la limite de tests gratuits pour cette heure.' });
   const raw = String((body && body.url) || '').trim().slice(0, 300);
   const u = await checkUrl(raw);
   if (!u) return json(res, 400, { ok: false, message: 'Cette adresse ne peut pas être analysée. Entrez l\'adresse publique de votre site, par exemple www.boulangerie-martin.fr' });
   if (u === 'dns') return json(res, 400, { ok: false, message: 'Ce site est introuvable. Vérifiez l\'adresse.' });
 
-  list.push(now); hits.set(ip, list);
+  list.push(now); hits.set(rlKey, list);
 
   let page;
   try { page = await fetchPage(u); } catch { page = null; }
@@ -169,7 +173,16 @@ module.exports = async (req, res) => {
     }
     const arr = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').map(x => x.slice(0, 200)).slice(0, 3);
     console.log('scan', u.hostname, Math.round(Number(out.score_confiance)));
-    try { await addEvent('audit', 'Teste ' + u.hostname.replace(/^www\./, '') + ' (test gratuit) : ' + Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))) + '/100', { type: 'scan' }); } catch (e) { console.error('journal', e && e.message); }
+    const host = u.hostname.replace(/^www\./, '');
+    const sc = Math.max(0, Math.min(100, Math.round(Number(out.score_confiance))));
+    try {
+      if (prospect) {
+        await addEvent('prosp', 'Ajoute ' + host + ' aux prospects' + (note ? ' (' + note + ')' : ''), { type: 'prospect' });
+        await addEvent('audit', 'Teste ' + host + ' (prospect de Léa) : ' + sc + '/100', { type: 'scan', prospect: true });
+      } else {
+        await addEvent('audit', 'Teste ' + host + ' (test gratuit) : ' + sc + '/100', { type: 'scan' });
+      }
+    } catch (e) { console.error('journal', e && e.message); }
     return json(res, 200, {
       ok: true,
       score_confiance: Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))),
