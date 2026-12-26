@@ -149,7 +149,7 @@ module.exports = async (req, res) => {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: ctrl.signal,
         headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: 700, messages: [{ role: 'user', content: PROMPT(page.url, p) }] })
+        body: JSON.stringify({ model: MODEL, max_tokens: 1500, messages: [{ role: 'user', content: PROMPT(page.url, p) }] })
       });
     } finally { clearTimeout(t); }
     if (!r.ok) {
@@ -158,9 +158,13 @@ module.exports = async (req, res) => {
     }
     const data = await r.json();
     const txt = (data.content || []).map(c => c.text || '').join('');
-    const m = txt.match(/\{[\s\S]*\}/);
-    const out = m ? JSON.parse(m[0]) : null;
-    if (!out || !Number.isFinite(Number(out.score_confiance))) throw new Error('format');
+    const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+    let out = null;
+    if (a >= 0 && b > a) { try { out = JSON.parse(txt.slice(a, b + 1)); } catch (_) { out = null; } }
+    if (!out || !Number.isFinite(Number(out.score_confiance))) {
+      console.error('format', data.stop_reason, txt.slice(0, 400).replace(/\s+/g, ' '));
+      throw new Error('format');
+    }
     const arr = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').map(x => x.slice(0, 200)).slice(0, 3);
     console.log('scan', u.hostname, Math.round(Number(out.score_confiance)));
     return json(res, 200, {
