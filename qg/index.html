@@ -357,7 +357,7 @@ const AG=[
  {id:'boss',name:'Nono',role:'Patron',room:'boss',shirt:'#1f3f8f',pants:'#1c2340',hair:'#2a1d14',skin:'#efc29e',tie:1,boss:1,hand:{to:'comm',say:'Où en sont les devis ?',reply:'3 signatures cette semaine !'}}
 ];
 const ACTIF={prosp:1,audit:1,opti:1,comm:1,fact:1,boss:1};
-const IDLE={prosp:'Prête pour la prochaine recherche d\'agences',audit:'Attend le prochain test gratuit fait sur trustscania.fr',opti:'Surveille les mises en ligne du site',comm:'Surveille les ventes de la boutique',fact:'Surveille les paiements Gumroad',boss:'Pilote TrustScania'};
+const IDLE={prosp:'Prête pour la prochaine recherche d\'agences',audit:'Attend le prochain test gratuit fait sur trustscania.fr',opti:'Surveille les mises en ligne du site',comm:'Surveille les ventes de la boutique',fact:'Surveille les paiements Gumroad et Stripe',boss:'Pilote TrustScania'};
 const OFF='Pas encore actif : aucune action réelle branchée pour l\'instant';
 const LINKS={
  prosp:[['Tableau des prospects','https://claude.ai/artifact/5ynDjnZz5oQyPW84VNw55Y'],['Agences marketing sur Google Maps','https://www.google.com/maps/search/agence+marketing+Paris']],
@@ -376,7 +376,7 @@ const LINKS={
 };
 const ESC=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STATS={visiteurs:'…',prospects:'…',ventes:'…',ca:'…',deploys:'…'};
-const STATL={visiteurs:'Tests gratuits des visiteurs (30 j)',prospects:'Prospects testés par Léa et Malik (30 j)',ventes:'Ventes Gumroad (30 j)',ca:'Chiffre d\'affaires (30 j)',deploys:'Mises en ligne du site (30 j)'};
+const STATL={visiteurs:'Tests gratuits des visiteurs (30 j)',prospects:'Prospects testés par Léa et Malik (30 j)',ventes:'Ventes Gumroad + Stripe (30 j)',ca:'Chiffre d\'affaires (30 j)',deploys:'Mises en ligne du site (30 j)'};
 const statEl=document.getElementById('stats');
 function renderStats(){statEl.innerHTML=Object.keys(STATS).map(k=>`<span class="pill">${STATL[k]} : <b>${STATS[k]}</b></span>`).join('')}renderStats();
 
@@ -487,9 +487,15 @@ function recount(){const d30=Date.now()-30*864e5;
  STATS.visiteurs=scans.filter(e=>!isProsp(e)&&!/\btrustscania\.fr\b/.test(e.texte||'')).length;
  STATS.deploys=journal.filter(e=>e.type==='deploy'&&new Date(e.t)>d30).length;renderStats()}
 async function loadJournal(){try{const r=await fetch('/api/journal',{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.events)){journal=j.events;recount();return j.events}}catch(_){}return[]}
-async function loadSales(){try{const r=await fetch('https://qg-trustscan-ia.vercel.app/api/stats');const j=await r.json();if(j&&j.ok){STATS.ventes=j.ventes30;STATS.ca=j.ca30.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+(j.devise||'€');renderStats();
- return (j.recentes||[]).map(v=>({id:'sale-'+v.t+'-'+v.produit,t:v.t,agent:'fact',texte:'Encaisse une vente : '+v.produit+', '+v.prix}))}else{STATS.ventes='clé ?';STATS.ca='clé ?';renderStats()}}catch(_){}return[]}
-async function refresh(){const [a,b]=await Promise.all([loadJournal(),loadSales()]);ingest(a.concat(b))}
+let gum=null,stp=null;
+function salesStats(){const parts=[gum,stp].filter(x=>x&&x.ok);if(!parts.length){STATS.ventes='clé ?';STATS.ca='clé ?';renderStats();return}
+ STATS.ventes=parts.reduce((t,x)=>t+(x.ventes30||0),0)+(gum&&gum.ok?'':' (Stripe seul)')+(stp&&stp.ok?'':' (Gumroad seul)');
+ STATS.ca=parts.reduce((t,x)=>t+(x.ca30||0),0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €';renderStats()}
+async function loadSales(){try{const r=await fetch('https://qg-trustscan-ia.vercel.app/api/stats');gum=await r.json()}catch(_){gum=null}
+ return (gum&&gum.ok?gum.recentes||[]:[]).map(v=>({id:'sale-'+v.t+'-'+v.produit,t:v.t,agent:'fact',texte:'Encaisse une vente Gumroad : '+v.produit+', '+v.prix}))}
+async function loadStripe(){try{const r=await fetch('/api/ventes');stp=await r.json()}catch(_){stp=null}
+ return (stp&&stp.ok?stp.recentes||[]:[]).map(v=>({id:'stripe-'+v.id,t:v.t,agent:'fact',texte:'Encaisse une vente Stripe : '+v.produit+', '+v.prix}))}
+async function refresh(){const [a,b,c]=await Promise.all([loadJournal(),loadSales(),loadStripe()]);salesStats();ingest(a.concat(b,c))}
 refresh();setInterval(refresh,60000);
 
 
