@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRUSTSCAN IA — Kit d'Audit & d'Optimisation IA</title>
+<style>
+  :root{
+    --bg:#eef4ff; --card:#ffffff; --card2:#f1f6ff; --ink:#1e2a44; --muted:#5a6b8c;
+    --accent:#0ea5e9; --accent2:#6366f1; --ok:#059669; --border:#dbe6f7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#e8f2ff 0%,#eef4ff 40%,#f6f0ff 100%);color:var(--ink);line-height:1.6}
+  header{padding:48px 20px 32px;text-align:center;background:linear-gradient(160deg,#e8f2ff 20%,#f0e9ff 100%);border-bottom:1px solid var(--border)}
+  header h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.3rem);background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);max-width:720px;margin:8px auto}
+  main{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  section{margin:40px 0}
+  h2{font-size:1.35rem;border-left:4px solid var(--accent);padding-left:12px}
+  h3{font-size:1.05rem;margin:28px 0 10px}
+  .badge{display:inline-block;background:#e3f2fe;border:1px solid #bae2fd;color:#0369a1;border-radius:999px;padding:2px 12px;font-size:.8rem;margin-right:6px}
+  .vars{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .vars .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .vars label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+  .vars input{width:100%;background:#ffffff;border:1px solid var(--border);border-radius:8px;color:var(--ink);padding:9px 12px;font-size:.95rem}
+  .vars input:focus{outline:none;border-color:var(--accent)}
+  .vars .hint{font-size:.8rem;color:var(--muted);margin-top:10px}
+  .prompt{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 4px 16px rgba(30,64,175,.08)}
+  .prompt .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .prompt pre{background:#0f1b33;border:1px solid var(--border);border-radius:10px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:.88rem;color:#dbe7fa;margin:12px 0 0;font-family:'Consolas','Menlo',monospace}
+  .btn{background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s}
+  .btn:hover{filter:brightness(1.15)}
+  .btn:active{transform:scale(.97)}
+  .btn.ok{background:linear-gradient(90deg,#10b981,#059669)}
+  .steps{counter-reset:st;list-style:none;padding:0}
+  .steps li{counter-increment:st;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+  .steps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+  .note{background:#e9f4fe;border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;color:#3b5170;font-size:.92rem}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px;border-top:1px solid var(--border)}
+  footer a{color:var(--accent)}
+  .score{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .score div{flex:1 1 180px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .score b{display:block;font-size:1.2rem}
+  .r{color:#f87171}.o{color:#fbbf24}.g{color:var(--ok)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎯 TRUSTSCAN IA</h1>
+  <p><strong>Pack Complet : Kit d'Audit & d'Optimisation IA (Do-It-Yourself)</strong></p>
+  <p>Merci pour votre confiance ! Remplissez une fois vos informations ci-dessous : elles seront automatiquement insérées dans tous les prompts. Ensuite, cliquez simplement sur <strong>Copier</strong> et collez dans ChatGPT, Claude, Gemini ou Perplexity.</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>⚡ Prise en main rapide (60 s)</h2>
+    <ol class="steps">
+      <li>Ouvrez ChatGPT, Claude ou Perplexity (version gratuite ou payante).</li>
+      <li>Remplissez le formulaire ci-dessous, puis cliquez sur « Copier » sous le Prompt Master (votre URL est insérée automatiquement).</li>
+      <li>Collez dans votre IA, lancez l'analyse et découvrez votre <strong>Trust Code IA (/100)</strong> instantané !</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>🧩 Vos informations (remplies une seule fois)</h2>
+    <div class="vars">
+      <div class="grid">
+        <div><label>URL de votre site</label><input id="v-url" placeholder="https://www.entreprise.com" /></div>
+        <div><label>Nom de l'entreprise</label><input id="v-nom" placeholder="Entreprise SARL" /></div>
+        <div><label>Secteur / Niche</label><input id="v-secteur" placeholder="Ex : plomberie à Lyon" /></div>
+        <div><label>Client idéal / Cible</label><input id="v-cible" placeholder="Ex : propriétaires de maisons" /></div>
+        <div><label>Vos services / produits</label><input id="v-services" placeholder="Ex : dépannage, rénovation…" /></div>
+        <div><label>Expérience / chiffres clés</label><input id="v-experience" placeholder="Ex : 15 ans d'expérience, 500 clients" /></div>
+        <div><label>Zone géographique</label><input id="v-zone" placeholder="Ex : Lyon et alentours / distanciel" /></div>
+        <div><label>Contact (email / tél)</label><input id="v-contact" placeholder="contact@entreprise.com" /></div>
+        <div><label>Réseaux (liens)</label><input id="v-reseaux" placeholder="LinkedIn, Facebook…" /></div>
+      </div>
+      <p class="hint">Les champs que vous laissez vides restent sous forme de [PLACEHOLDER] dans les prompts, à compléter avant de coller.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧠 Prompt Master — Audit TRUSTSCAN IA</h2>
+    <p class="note">Cliquez sur « Copier » : votre URL est déjà insérée. Collez le tout dans votre IA préférée.</p>
+    <div class="prompt" id="p-master"><div class="top"><span><span class="badge">AUDIT</span><strong>Le Prompt Master</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+
+    <h3>📊 Comprendre votre score</h3>
+    <div class="score">
+      <div><b class="r">&lt; 40/100 — Invisible</b>L'IA ne comprend pas votre offre. Risque élevé d'être omis des requêtes clés.</div>
+      <div><b class="o">40–70/100 — Moyen</b>L'IA vous identifie mais hésite à vous recommander face aux concurrents.</div>
+      <div><b class="g">&gt; 70/100 — Fort</b>Positionnement clair et autorité reconnue par les algorithmes.</div>
+    </div>
+    <p class="note">💡 Consultez les 5 Actions Prioritaires fournies par l'audit, puis appliquez les prompts ci-dessous pour corriger chaque axe.</p>
+  </section>
+
+  <section>
+    <h2>🛠️ Kit des 10 Prompts d'Action</h2>
+    <h3>🅰️ Section A — Positionnement & Clarté du Message</h3>
+    <div class="prompt" data-p="p1"><div class="top"><span><span class="badge">Prompt 1</span><strong>Le Test du « Pitch IA » (Page d'accueil)</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+    <div class="prompt" data-p="p2"><div class="top"><span><span class="badge">Prompt 2</span><strong>Présentation « Haute Autorité » (À propos)</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+
+    <h3>🅱️ Section B — SEO Génératif (GEO) & Réponses aux Intentions</h3>
+    <div class="prompt" data-p="p3"><div class="top"><span><span class="badge">Prompt 3</span><strong>Générateur de FAQ Recommandable</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+    <div class="prompt" data-p="p4"><div class="top"><span><span class="badge">Prompt 4</span><strong>Snippet d'Autorité (Page Service)</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+
+    <h3>🅲 Section C — Carte d'Identité Technique & Balisage Simplifié</h3>
+    <div class="prompt" data-p="p5"><div class="top"><span><span class="badge">Prompt 5</span><strong>Carte d'Identité IA (Sans Coder)</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+    <div class="prompt" data-p="p6"><div class="top"><span><span class="badge">Prompt 6</span><strong>Formateur de FAQ Clé en Main</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+
+    <h3>🅳 Section D — Preuve Sociale, Différenciation & Cohérence</h3>
+    <div class="prompt" data-p="p7"><div class="top"><span><span class="badge">Prompt 7</span><strong>Revalorisation des Avis Clients</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+    <div class="prompt" data-p="p8"><div class="top"><span><span class="badge">Prompt 8</span><strong>Matrice Comparative « Vous vs Alternatives »</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+    <div class="prompt" data-p="p9"><div class="top"><span><span class="badge">Prompt 9</span><strong>Kit Bio Multi-Plateformes</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+    <div class="prompt" data-p="p10"><div class="top"><span><span class="badge">Prompt 10</span><strong>Audit de Cohérence Cross-Canal</strong></span><button class="btn">📋 Copier</button></div><pre></pre></div>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>❓ Aide & Support Client</strong><br/>Une question sur un prompt ou besoin d'aide pour interpréter votre score ?<br/>Contactez notre support prioritaire à <a href="mailto:support@trustscan-ia.com">support@trustscan-ia.com</a> ou via votre espace membre Gumroad. Réponse sous 24h ouvrées !</p>
+  <p>TRUSTSCAN IA — Pack Complet DIY · Bonne analyse et belle optimisation ! 🚀</p>
+</footer>
+
+<script>
+const PROMPTS = {
+"p-master": `Rôle : Tu es un expert en référencement IA (GEO - Generative Engine Optimization) et en analyse de marque digitale.
+
+Mission : Analyse l'URL suivante : [URL_DE_VOTRE_SITE] et génère un rapport de diagnostic complet "TRUSTSCAN IA".
+
+Livrable attendu (Format clair et structuré) :
+
+1. TRUST CODE IA (Score /100) :
+- Attribue une note globale de visibilité et clarté pour les moteurs IA.
+- Décompose le score en 3 sous-critères : Clarté du positionnement (/33), Crédibilité & Preuve sociale (/33), Lisibilité technique & structuration (/34).
+
+2. DIAGNOSTIC & NIVEAU DE VISIBILITÉ :
+- Définis le statut actuel : Invisible, Faible, Moyen, ou Fort.
+- Explique en 3 phrases ce que l'IA comprend exactement quand elle lit ce site.
+
+3. SWOT IA COMPLET (Bilan de santé IA) :
+- Forces : Ce qui aide l'IA à comprendre et faire confiance au site.
+- Faiblesses : Ce qui floute le message ou empêche l'IA d'analyser le site.
+- Opportunités : Les angles stratégiques non exploités pour dépasser les concurrents.
+- Menaces : Les risques d'être dépassé par la concurrence dans les réponses IA.
+
+4. 5 ACTIONS PRIORITAIRES D'OPTIMISATION :
+- Les 5 corrections immédiates et concrètes pour augmenter la visibilité IA.
+
+5. CONCLUSION & POTENTIEL D'AMÉLIORATION :
+- Synthèse et projection des gains de visibilité après application des recommandations.`,
+
+"p1": `Rôle : Tu es un expert en positionnement de marque et en lisibilité pour les moteurs IA.
+
+Analyse le texte suivant issu de ma page d'accueil :
+"[COLLER LE TEXTE DE VOTRE PAGE D'ACCUEIL]"
+Mon secteur d'activité : [SECTEUR / NICHE]
+Ma cible principale : [CLIENT IDÉAL]
+
+Mission :
+1. Dis-moi si un moteur IA comprend immédiatement ce que je vends et pour qui.
+2. Identifie les termes flous ou le jargon inutile.
+3. Propose-moi 3 réécritures ultra-claires et optimisées pour la recommandation IA (Titre + Sous-titre + Appel à l'action).`,
+
+"p2": `Rôle : Tu es un spécialiste de la rédaction d'autorité digitale.
+
+Aide-moi à rédiger une présentation d'entreprise claire pour ma page "À propos".
+
+Voici mes informations :
+- Nom : [NOM DE L'ENTREPRISE]
+- Services/Produits : [VOS SERVICES]
+- Expérience / Chiffres clés : [VOTRE PARCOURS OU RÉSULTATS]
+- Zone géographique : [VILLE / DISTANCIEL]
+
+Rédige une présentation de 200 mots structurée avec des puces claires et un ton professionnel pour qu'un agent IA m'identifie comme un acteur majeur de ma niche.`,
+
+"p3": `Rôle : Tu es un expert en Generative Engine Optimization (GEO).
+
+Mon entreprise propose : [VOTRE SERVICE OU PRODUIT]
+Ma cible : [VOTRE CIBLE]
+
+Mission :
+1. Génère les 10 questions exactes que mes prospects posent le plus souvent à des assistants IA (ChatGPT, Perplexity) avant de choisir un prestataire/produit dans mon domaine.
+2. Rédige pour chacune une réponse concise (50 à 80 mots max), directe et facile à scanner pour un algorithme.`,
+
+"p4": `Rôle : Tu es un rédacteur web optimisé pour l'IA.
+
+Je veux optimiser la description de mon service : [NOM DU SERVICE].
+Voici mon texte actuel :
+"[COLLER LE TEXTE DU SERVICE]"
+
+Revisite ce texte en appliquant la structure IA-Friendly :
+- Un résumé exécutif en 2 phrases en haut de page.
+- Une liste à puces des avantages clés et des résultats concrets.
+- Une section "Pour qui / Pour qui ce n'est pas".`,
+
+"p5": `Rôle : Tu es un assistant technique ultra-pédagogue pour créateurs de sites web.
+
+Mission : Crée la "carte d'identité numérique" (données structurées JSON-LD) de mon entreprise pour que les IA m'identifient sans hésitation.
+
+Voici mes informations :
+- Nom commercial : [NOM] | Métier : [MÉTIER] | Site : [URL]
+- Contact : [EMAIL/TEL] | Zone : [VILLE] | Réseaux : [LIENS]
+
+Consignes :
+1. Génère le code structuré prêt à l'emploi.
+2. Explique-moi en 3 étapes simples (niveau débutant) où et comment copier-coller ce texte sur mon site (WordPress, Wix, Shopify...).`,
+
+"p6": `Rôle : Tu es un assistant web spécialisé dans la mise en forme de contenus pour l'IA.
+
+Mission : Réorganise ma liste de questions/réponses dans un format technique optimisé que les moteurs de recherche et les IA comprennent instantanément.
+
+Here is my FAQ: [INSERT QUESTIONS/ANSWERS]
+
+1. Génère le code de balisage FAQ propre et prêt à copier-coller.
+2. Donne-moi une méthode simple en 2 étapes pour l'ajouter sur mon site sans compétences en programmation.`,
+
+"p7": `Rôle : Tu es un consultant en réputation digitale.
+
+Voici mes avis clients :
+"[COLLER VOS AVIS]"
+
+1. Extrais les mots-clés récurrents et résultats chiffrés.
+2. Rédige un bloc synthétique "Ce que disent nos clients" sous forme de faits tangibles (ex : satisfaction %, gains de temps).`,
+
+"p8": `Rôle : Tu es un stratège marketing.
+
+Mon entreprise : [NOM & OFFRE] | Alternative : [CONCURRENCE / MÉTHODE TRADITIONNELLE]
+
+Rédige un tableau comparatif objectif sur 5 critères décisifs (Prix, Rapidité, Sur-mesure, Accompagnement, Résultats) en démontrant clairement mes forces sans dénigrer.`,
+
+"p9": `Rôle : Agent de relations publiques.
+
+Profil : [NOM, URL, MÉTIER, CIBLE]
+
+Génère 3 versions de ma biographie :
+1. Ultra-Courte (160 caractères)
+2. Courte (50 mots)
+3. Longue (150 mots).`,
+
+"p10": `Rôle : Auditeur de marque IA.
+
+Textes : Site [TEXTE 1] | LinkedIn [TEXTE 2] | Google Business [TEXTE 3].
+
+Analyse ces textes et identifie toute contradiction qui pourrait perturber une IA quand elle croise mes données.`
+};
+
+// Correspondance placeholders -> champs du formulaire
+const MAP = {
+  "v-url": [/\[URL_DE_VOTRE_SITE\]/g, /\[URL\]/g],
+  "v-nom": [/\[NOM DE L'ENTREPRISE\]/g, /\[NOM & OFFRE\]/g, /\[NOM\]/g],
+  "v-secteur": [/\[SECTEUR \/ NICHE\]/g, /\[MÉTIER\]/g],
+  "v-cible": [/\[CLIENT IDÉAL\]/g, /\[VOTRE CIBLE\]/g],
+  "v-services": [/\[VOS SERVICES\]/g, /\[VOTRE SERVICE OU PRODUIT\]/g],
+  "v-experience": [/\[VOTRE PARCOURS OU RÉSULTATS\]/g],
+  "v-zone": [/\[VILLE \/ DISTANCIEL\]/g, /\[VILLE\]/g],
+  "v-contact": [/\[EMAIL\/TEL\]/g],
+  "v-reseaux": [/\[LIENS\]/g]
+};
+
+const values = {};
+Object.keys(MAP).forEach(id => values[id] = "");
+
+function fill(text){
+  let out = text;
+  Object.keys(MAP).forEach(id => {
+    const v = values[id].trim();
+    if (v) MAP[id].forEach(re => out = out.replace(re, v));
+  });
+  return out;
+}
+
+function render(){
+  document.querySelectorAll(".prompt").forEach(box => {
+    const key = box.id || box.dataset.p;
+    box.querySelector("pre").textContent = fill(PROMPTS[key]);
+  });
+}
+
+Object.keys(MAP).forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", () => { values[id] = el.value; render(); });
+});
+
+document.querySelectorAll(".prompt .btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const pre = btn.closest(".prompt").querySelector("pre");
+    const done = () => {
+      const old = btn.textContent;
+      btn.textContent = "✅ Copié !"; btn.classList.add("ok");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 1800);
+    };
+    function fallback(){
+      const ta = document.createElement("textarea");
+      ta.value = pre.textContent; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.textContent).then(done).catch(fallback);
+    } else fallback();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
