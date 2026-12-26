@@ -376,8 +376,8 @@ const LINKS={
  boss:[['Code du site (GitHub)','https://github.com/arnaudbachoual-collab/trustscania'],['Vercel','https://vercel.com/nono-feb5'],['Stats Instagram','https://www.instagram.com/trustscania/']]
 };
 const ESC=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const STATS={tests:'…',ventes:'…',ca:'…',deploys:'…'};
-const STATL={tests:'Tests gratuits faits (30 j)',ventes:'Ventes Gumroad (30 j)',ca:'Chiffre d\'affaires (30 j)',deploys:'Mises en ligne du site (30 j)'};
+const STATS={visiteurs:'…',prospects:'…',ventes:'…',ca:'…',deploys:'…'};
+const STATL={visiteurs:'Tests gratuits des visiteurs (30 j)',prospects:'Prospects testés par Léa et Malik (30 j)',ventes:'Ventes Gumroad (30 j)',ca:'Chiffre d\'affaires (30 j)',deploys:'Mises en ligne du site (30 j)'};
 const statEl=document.getElementById('stats');
 function renderStats(){statEl.innerHTML=Object.keys(STATS).map(k=>`<span class="pill">${STATL[k]} : <b>${STATS[k]}</b></span>`).join('')}renderStats();
 
@@ -484,7 +484,9 @@ function applyEvent(e,fresh){const a=byId[e.agent];if(!a)return;const txt=ESC(e.
 function ingest(list){const fresh=!firstLoad;list.filter(e=>e&&e.id&&!SEEN.has(e.id)).sort((x,y)=>new Date(x.t)-new Date(y.t)).forEach(e=>{SEEN.add(e.id);applyEvent(e,fresh)});firstLoad=false;if(!FEED.length)feedEl.innerHTML='<li>Aucune action réelle pour l\'instant. Elles apparaîtront ici dès qu\'elles auront lieu.</li>';if(selected)renderPanel()}
 let journal=[],sales=[];
 function recount(){const d30=Date.now()-30*864e5;
- STATS.tests=journal.filter(e=>e.type==='scan'&&new Date(e.t)>d30).length;
+ const scans=journal.filter(e=>e.type==='scan'&&new Date(e.t)>d30);const isProsp=e=>e.prospect||/prospect de Léa/.test(e.texte||'');
+ STATS.prospects=scans.filter(isProsp).length;
+ STATS.visiteurs=scans.filter(e=>!isProsp(e)&&!/\btrustscania\.fr\b/.test(e.texte||'')).length;
  STATS.deploys=journal.filter(e=>e.type==='deploy'&&new Date(e.t)>d30).length;renderStats()}
 async function loadJournal(){try{const r=await fetch('/api/journal',{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.events)){journal=j.events;recount();return j.events}}catch(_){}return[]}
 async function loadSales(){try{const r=await fetch('https://qg-trustscan-ia.vercel.app/api/stats');const j=await r.json();if(j&&j.ok){STATS.ventes=j.ventes30;STATS.ca=j.ca30.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+(j.devise||'€');renderStats();
