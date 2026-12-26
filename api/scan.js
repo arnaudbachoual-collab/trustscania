@@ -150,7 +150,7 @@ module.exports = async (req, res) => {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: ctrl.signal,
         headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: 1500, messages: [{ role: 'user', content: PROMPT(page.url, p) }] })
+        body: JSON.stringify({ model: MODEL, max_tokens: 1500, temperature: 0, messages: [{ role: 'user', content: PROMPT(page.url, p) }] })
       });
     } finally { clearTimeout(t); }
     if (!r.ok) {
@@ -168,7 +168,7 @@ module.exports = async (req, res) => {
     }
     const arr = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').map(x => x.slice(0, 200)).slice(0, 3);
     console.log('scan', u.hostname, Math.round(Number(out.score_confiance)));
-    try { await addEvent('audit', 'Test gratuit de ' + u.hostname.replace(/^www\./, '') + ' : ' + Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))) + '/100', { type: 'scan' }); } catch (e) { console.error('journal', e && e.message); }
+    try { await addEvent('audit', 'Teste ' + u.hostname.replace(/^www\./, '') + ' (test gratuit) : ' + Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))) + '/100', { type: 'scan' }); } catch (e) { console.error('journal', e && e.message); }
     return json(res, 200, {
       ok: true,
       score_confiance: Math.max(0, Math.min(100, Math.round(Number(out.score_confiance)))),
