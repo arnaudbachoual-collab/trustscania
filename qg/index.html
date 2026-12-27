@@ -341,27 +341,26 @@ function makePerson(o){
  return {g,legs,arms,hip}
 }
 
-const BIZ=['Boulangerie Martin','Gîte des Tilleuls','Garage Petit','Restaurant Le Moulin','Plomberie Durand','Fleuriste Rose & Lys','Pizzeria Da Marco','Salon Coiff\'Elle','Menuiserie Lambert','Chambres d\'hôtes Les Saules','Boucherie Moreau','Camping du Lac'];
 const AG=[
- {id:'prosp',name:'Léa',role:'Prospectrice',room:'prosp',shirt:'#2a9d72',hair:'#4a2f1d',skin:'#f2c9a8',long:1,tasks:['Cherche des gîtes autour de Troyes','Liste les artisans de Nogent','Qualifie 12 restaurants de l\'Aube','Trouve le contact de {b}','Vérifie si {b} a un site'],hand:{to:'comm',say:'6 prospects chauds pour toi !',reply:'Top, je les appelle'}},
- {id:'mkt',name:'Hugo',role:'Marketing réseaux',room:'mkt',shirt:'#23979a',hair:'#2b2b2b',skin:'#e0ac85',tasks:['Rédige un post LinkedIn','Programme 3 posts Instagram','Répond aux commentaires','Prépare un carrousel GEO','Analyse les stats de la semaine'],hand:{to:'video',say:'Brief : un Reel avant/après',reply:'Je m\'y mets'}},
- {id:'video',name:'Inès',role:'Production vidéo',room:'video',shirt:'#7456d4',hair:'#1f1a17',skin:'#c98e6b',long:1,tasks:['Monte un Reel avant/après','Ajoute les sous-titres','Tourne un tuto audit IA','Exporte la vidéo en 9:16','Cherche une musique tendance'],hand:{to:'mkt',say:'Le Reel est prêt à poster',reply:'Je le programme pour 18 h'}},
- {id:'audit',name:'Malik',role:'Auditeur IA',room:'audit',shirt:'#e06a30',hair:'#151515',skin:'#8d5a3c',tasks:['Teste {b} sur ChatGPT','Interroge Perplexity sur {b}','Vérifie Gemini et Claude','Calcule le score IA de {b}'],hand:{to:'rapp',say:'Audit de {b} terminé',reply:'Je rédige le rapport'}},
- {id:'rapp',name:'Chloé',role:'Rédactrice de rapports',room:'rapp',shirt:'#c98f12',hair:'#a5652a',skin:'#f5d0b5',long:1,tasks:['Rédige le rapport de {b}','Met en page le PDF','Ajoute les recommandations','Relit le rapport de {b}'],hand:{to:'boss',say:'Rapport de {b} à valider',reply:'Validé, envoie-le !'}},
- {id:'opti',name:'Tom',role:'Optimiseur',room:'opti',shirt:'#cf4f4f',hair:'#d9b36a',skin:'#f3cdb0',tasks:['Corrige la fiche Google de {b}','Ajoute les données structurées','Réécrit la page d\'accueil de {b}','Crée la FAQ de {b}'],hand:{to:'comm',say:'Corrections de {b} en ligne',reply:'Je préviens le client'}},
- {id:'comm',name:'Sarah',role:'Commerciale',room:'comm',shirt:'#cf4a82',hair:'#2d1b12',skin:'#e8b58f',long:1,tasks:['Envoie le devis à {b}','Relance 3 prospects','Appelle {b}','Présente l\'offre à {b}'],hand:{to:'fact',say:'{b} a signé l\'abonnement !',reply:'Je prépare la facture'}},
- {id:'suivi',name:'Yanis',role:'Suivi mensuel',room:'suivi',shirt:'#9a45b8',hair:'#3a2a20',skin:'#d9a07a',tasks:['Relance l\'audit mensuel de {b}','Compare avec le mois dernier','Prépare le bilan de {b}','Repère une baisse de score'],hand:{to:'audit',say:'Nouvel audit pour {b}',reply:'C\'est parti'}},
- {id:'fact',name:'Emma',role:'Facturation',room:'fact',shirt:'#4f9a2e',hair:'#6b3e1f',skin:'#f0c4a0',long:1,tasks:['Facture {b}','Vérifie les paiements','Relance une facture en retard','Prépare le chiffre du mois'],hand:{to:'compta',say:'Factures du mois transmises',reply:'Merci, je les saisis'}},
- {id:'jur',name:'Claire',role:'Juriste',room:'jur',shirt:'#8e2b3a',hair:'#3a2418',skin:'#f1cbb0',long:1,tasks:['Rédige les CGV de TrustScan','Vérifie la conformité RGPD','Prépare les mentions légales du site','Vérifie les règles de prospection B2B','Relit le contrat d\'abonnement de {b}'],hand:{to:'comm',say:'Contrat type prêt pour {b}',reply:'Super, je l\'envoie'}},
- {id:'avo',name:'Maître Julien',role:'Avocat',room:'avo',shirt:'#2d2d38',pants:'#22222b',hair:'#5a5a5a',skin:'#e9bf9c',tie:1,tasks:['Vérifie la marque à l\'INPI','Prépare le dépôt de marque','Analyse un litige de paiement','Relit les CGV avec Claire','Prépare le conseil sur le statut'],hand:{to:'boss',say:'Point sur la marque et le statut',reply:'Merci Maître'}},
- {id:'compta',name:'Karim',role:'Comptable',room:'compta',shirt:'#2f7d5b',hair:'#1b1b1b',skin:'#b97a55',tasks:['Saisit les factures du mois','Prépare la déclaration URSSAF','Calcule la TVA','Fait le rapprochement bancaire','Prépare le bilan de l\'année'],hand:{to:'fact',say:'Il manque 2 factures de novembre',reply:'Je te les envoie'}},
- {id:'boss',name:'Nono',role:'Patron',room:'boss',shirt:'#1f3f8f',pants:'#1c2340',hair:'#2a1d14',skin:'#efc29e',tie:1,boss:1,tasks:['Valide les rapports du jour','Fixe les objectifs du mois','Regarde les stats Instagram','Prépare la stratégie TrustScan'],hand:{to:'comm',say:'Où en sont les devis ?',reply:'3 signatures cette semaine !'}}
+ {id:'prosp',name:'Léa',role:'Prospectrice',room:'prosp',shirt:'#2a9d72',hair:'#4a2f1d',skin:'#f2c9a8',long:1,hand:{to:'comm',say:'6 prospects chauds pour toi !',reply:'Top, je les appelle'}},
+ {id:'mkt',name:'Hugo',role:'Marketing réseaux',room:'mkt',shirt:'#23979a',hair:'#2b2b2b',skin:'#e0ac85',hand:{to:'video',say:'Brief : un Reel avant/après',reply:'Je m\'y mets'}},
+ {id:'video',name:'Inès',role:'Production vidéo',room:'video',shirt:'#7456d4',hair:'#1f1a17',skin:'#c98e6b',long:1,hand:{to:'mkt',say:'Le Reel est prêt à poster',reply:'Je le programme pour 18 h'}},
+ {id:'audit',name:'Malik',role:'Auditeur IA',room:'audit',shirt:'#e06a30',hair:'#151515',skin:'#8d5a3c',hand:{to:'rapp',say:'Audit de {b} terminé',reply:'Je rédige le rapport'}},
+ {id:'rapp',name:'Chloé',role:'Rédactrice de rapports',room:'rapp',shirt:'#c98f12',hair:'#a5652a',skin:'#f5d0b5',long:1,hand:{to:'boss',say:'Rapport de {b} à valider',reply:'Validé, envoie-le !'}},
+ {id:'opti',name:'Tom',role:'Optimiseur',room:'opti',shirt:'#cf4f4f',hair:'#d9b36a',skin:'#f3cdb0',hand:{to:'comm',say:'Corrections de {b} en ligne',reply:'Je préviens le client'}},
+ {id:'comm',name:'Sarah',role:'Commerciale',room:'comm',shirt:'#cf4a82',hair:'#2d1b12',skin:'#e8b58f',long:1,hand:{to:'fact',say:'{b} a signé l\'abonnement !',reply:'Je prépare la facture'}},
+ {id:'suivi',name:'Yanis',role:'Suivi mensuel',room:'suivi',shirt:'#9a45b8',hair:'#3a2a20',skin:'#d9a07a',hand:{to:'audit',say:'Nouvel audit pour {b}',reply:'C\'est parti'}},
+ {id:'fact',name:'Emma',role:'Facturation',room:'fact',shirt:'#4f9a2e',hair:'#6b3e1f',skin:'#f0c4a0',long:1,hand:{to:'compta',say:'Factures du mois transmises',reply:'Merci, je les saisis'}},
+ {id:'jur',name:'Claire',role:'Juriste',room:'jur',shirt:'#8e2b3a',hair:'#3a2418',skin:'#f1cbb0',long:1,hand:{to:'comm',say:'Contrat type prêt pour {b}',reply:'Super, je l\'envoie'}},
+ {id:'avo',name:'Maître Julien',role:'Avocat',room:'avo',shirt:'#2d2d38',pants:'#22222b',hair:'#5a5a5a',skin:'#e9bf9c',tie:1,hand:{to:'boss',say:'Point sur la marque et le statut',reply:'Merci Maître'}},
+ {id:'compta',name:'Karim',role:'Comptable',room:'compta',shirt:'#2f7d5b',hair:'#1b1b1b',skin:'#b97a55',hand:{to:'fact',say:'Il manque 2 factures de novembre',reply:'Je te les envoie'}},
+ {id:'boss',name:'Nono',role:'Patron',room:'boss',shirt:'#1f3f8f',pants:'#1c2340',hair:'#2a1d14',skin:'#efc29e',tie:1,boss:1,hand:{to:'comm',say:'Où en sont les devis ?',reply:'3 signatures cette semaine !'}}
 ];
 const ACTIF={prosp:1,audit:1,opti:1,comm:1,fact:1,boss:1};
 const IDLE={prosp:'Prête pour la prochaine recherche d\'agences',audit:'Attend le prochain test gratuit fait sur trustscania.fr',opti:'Surveille les mises en ligne du site',comm:'Surveille les ventes de la boutique',fact:'Surveille les paiements Gumroad',boss:'Pilote TrustScania'};
 const OFF='Pas encore actif : aucune action réelle branchée pour l\'instant';
 const LINKS={
- prosp:[['Tableau des prospects','https://claude.ai/artifact/5ynDjnZz5oQyPW84VNw55Y'],['Artisans sur Google Maps','https://www.google.com/maps/search/artisans+Nogent-sur-Seine']],
+ prosp:[['Tableau des prospects','https://claude.ai/artifact/5ynDjnZz5oQyPW84VNw55Y'],['Agences marketing sur Google Maps','https://www.google.com/maps/search/agence+marketing+Paris']],
  mkt:[['Instagram @trustscania','https://www.instagram.com/trustscania/'],['Meta Business Suite','https://business.facebook.com/']],
  video:[['Programmer un Reel','https://business.facebook.com/'],['Voir les Reels','https://www.instagram.com/trustscania/reels/']],
  audit:[['Test gratuit du site','https://trustscania.fr/'],['ChatGPT','https://chatgpt.com/'],['Perplexity','https://www.perplexity.ai/']],
@@ -412,7 +411,6 @@ AG.forEach((o,i)=>{const p=makePerson(o);const seat=DESKS[o.room].seat;
  agents.push(a);byId[a.id]=a});
 const ROOM_OF={};agents.forEach(a=>ROOM_OF[a.id]=RM[a.room]);
 
-const fmt=s=>s.replace(/\{b\}/g,()=>BIZ[Math.floor(Math.random()*BIZ.length)]);
 function say(a,t,d){a.bubble={t:d||4.5,text:t}}
 function hist(a,t){a.history.unshift(t);if(a.history.length>6)a.history.pop()}
 const feedEl=document.getElementById('feedList');const FEED=[];
