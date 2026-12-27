@@ -15,6 +15,8 @@ TrustScania n'a aucun lien avec l'application québécoise TrustScan IA consacr�
 ## Offres
 
 - Audits en marque blanche (rapport au logo de l'agence) : pack de 10 à 290 € (https://buy.stripe.com/3cIeVcgsSbE83hF7kdaAw02), pack de 50 à 990 € (https://buy.stripe.com/3cI28qgsSfUo2dB0VPaAw03).
+- Kit d'audit à faire soi-même (Prompt Master + 10 prompts d'action) : 25 € au lieu de 47 € jusqu'au 31/12/2026 : https://buy.stripe.com/8x27sK2C24bGdWj5c5aAw01?prefilled_promo_code=NOEL25
+- Mini-guide gratuit (3 prompts) : https://trustscania.gumroad.com/l/mgnjhh
 - Audit TRUSTSCAN Consensus IA™ : 47 € TTC jusqu'au 31 décembre 2026 (offre de Noël, au lieu de 99 € TTC), rapport PDF personnalisé sous 48 h ouvrées après commande et réception de l'adresse du site. Contient : Score Consensus IA™, clarté du message, crédibilité numérique, points forts et points faibles, niveau d'alignement de perception IA, 3 recommandations prioritaires. Ce n'est pas un audit juridique, financier, SEO ou de cybersécurité : https://buy.stripe.com/dRmfZg4Ka0ZudWj1ZTaAw00?prefilled_promo_code=PROMO2026
 - Contact : contact@trustscania.fr · Instagram : https://www.instagram.com/trustscania/
 
@@ -26,3 +28,4 @@ TrustScan IA checks what AI assistants (ChatGPT, Gemini, Claude, Perplexity) und
 - [AI visibility audit, €47 until 31 Dec incl. VAT](https://trustscania.fr/en-ai-visibility-audit) : PDF report within 48 business hours, order at https://buy.stripe.com/dRmfZg4Ka0ZudWj1ZTaAw00?prefilled_promo_code=PROMO2026
 - [Agency offer](https://trustscania.fr/en-agencies) : white label packs of 10 (€290) or 50 (€990) audits
 - [Guide: get recommended by ChatGPT, 7 checks](https://trustscania.fr/en-get-recommended-by-chatgpt)
+- Do-it-yourself audit kit (English), $97: https://trustscania.gumroad.com/l/zblnka
