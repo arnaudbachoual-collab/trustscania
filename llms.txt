@@ -9,6 +9,7 @@ TrustScania n'a aucun lien avec l'application québécoise TrustScan IA consacr�
 - [Accueil et test gratuit](https://trustscania.fr/) : on tape l'adresse du site d'un client, résultat en moins d'une minute.
 - [Audit GEO et visibilité IA à 47 € jusqu'au 31 décembre](https://trustscania.fr/audit-geo) : contenu de l'audit, déroulement, comparaison avec un audit SEO, questions fréquentes.
 - [Guide : être recommandé par ChatGPT, 7 vérifications sur le site d'un client](https://trustscania.fr/etre-recommande-par-chatgpt) : offre, marché servi, informations identiques partout, profils externes, preuves vérifiables, page à propos et données structurées, robots.txt et contenu lisible sans JavaScript.
+- [Nos produits](https://trustscania.fr/produits) : toutes les offres et leurs prix.
 - [Offre agences](https://trustscania.fr/agences) : audit de visibilité IA en marque blanche (packs de 10 ou 50 audits) ou réalisé par TrustScan IA.
 - [À propos](https://trustscania.fr/a-propos) : méthode, engagement d'honnêteté, contact.
 
@@ -26,6 +27,8 @@ TrustScan IA checks what AI assistants (ChatGPT, Gemini, Claude, Perplexity) und
 
 - [Home page and free test](https://trustscania.fr/en)
 - [AI visibility audit, €47 until 31 Dec incl. VAT](https://trustscania.fr/en-ai-visibility-audit) : PDF report within 48 business hours, order at https://buy.stripe.com/dRmfZg4Ka0ZudWj1ZTaAw00?prefilled_promo_code=PROMO2026
+- [Our products](https://trustscania.fr/en-products) : all offers and prices
+- [About us](https://trustscania.fr/en-about)
 - [Agency offer](https://trustscania.fr/en-agencies) : white label packs of 10 (€290) or 50 (€990) audits
 - [Guide: get recommended by ChatGPT, 7 checks](https://trustscania.fr/en-get-recommended-by-chatgpt)
 - Do-it-yourself audit kit (English), $97: https://trustscania.gumroad.com/l/zblnka

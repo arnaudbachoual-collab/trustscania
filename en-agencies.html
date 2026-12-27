@@ -337,19 +337,38 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
 .hero .crumbs,.hero .crumbs a{color:#9FB0D6}
 .hero .btn.line{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
 .final{background:var(--night);color:#fff}
+/* Menu principal */
+body>header .nav{max-width:1200px;gap:14px}
+.nav .links{display:flex;gap:4px;margin-left:auto}
+body>header .nav .links a.l{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 14px;border-radius:10px;color:#C9D5EF;white-space:nowrap}
+body>header .nav .links a.l:hover{background:rgba(255,255,255,.09);color:#fff}
+body>header .nav .links a.l[aria-current]{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.nav .btn{white-space:nowrap}
+.burger{display:none;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#fff;font:700 16px "Source Sans 3",sans-serif;cursor:pointer}
+.burger:focus-visible,.nav a:focus-visible{outline:3px solid #FFE45C;outline-offset:2px}
+@media(max-width:1060px){.burger{display:inline-flex;align-items:center}.nav .brand{margin-right:auto}
+.nav .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:2px;padding:10px 20px 18px;background:#0B1A40;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 18px 30px rgba(7,18,51,.35)}
+.open .nav .links{display:flex}body>header .nav .links a.l{min-height:50px;font-size:18px}}
+@media(max-width:480px){body>header .nav{gap:8px}.nav .btn,.burger{padding:0 11px;font-size:15px}}
 </style>
 </head>
 <body>
 <header>
   <nav class="wrap nav" aria-label="Main navigation">
     <a class="brand" href="/en"><img src="logo.svg" alt="" width="34" height="34"><span>TrustScan IA</span></a>
-    <a class="l" href="/en-ai-visibility-audit">The audit</a>
-    <a class="l" href="/en-get-recommended-by-chatgpt">Guide</a>
-    <a class="l" href="/en-agencies" aria-current="page">Agencies</a>
+    <div class="links" id="menu">
+      <a class="l" href="/en">Home</a>
+      <a class="l" href="/en-products">Our products</a>
+      <a class="l" href="/en-agencies" aria-current="page">Agencies</a>
+      <a class="l" href="/en-get-recommended-by-chatgpt">Guide</a>
+      <a class="l" href="/en-about">About us</a>
+    </div>
     <a class="lang" href="/agences" hreflang="fr" lang="fr" aria-label="FR, version française">FR</a>
-    <a class="btn solid" href="/en-agencies#plans">See the plans</a>
+    <a class="btn solid" href="/en#scan">Test a website</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </nav>
 </header>
+<script>(function(){var h=document.querySelector('body>header'),b=h.querySelector('.burger');function s(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}b.onclick=function(){s(!h.classList.contains('open'))};h.querySelector('.links').onclick=function(){s(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){s(false);b.focus()}})})()</script>
 
 <main id="top">
 <section class="hero">
@@ -452,9 +471,11 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
     <div><h3>TrustScan IA</h3><p>Audits of how clearly AI assistants understand and trust a business website.</p></div>
     <div><h3>Pages</h3><ul>
       <li><a href="/en#scan">Free test</a></li>
+      <li><a href="/en-products">Our products</a></li>
       <li><a href="/en-ai-visibility-audit">AI visibility audit, €47 until 31 Dec</a></li>
       <li><a href="/en-get-recommended-by-chatgpt">Guide: get recommended by ChatGPT</a></li>
       <li><a href="/en-agencies">Agency offer</a></li>
+      <li><a href="/en-about">About us</a></li>
       <li><a href="/" hreflang="fr" lang="fr">Version française</a></li>
     </ul></div>
     <div><h3>Contact</h3><p><a href="mailto:contact@trustscania.fr">contact@trustscania.fr</a><br><a href="https://www.instagram.com/trustscania/">Instagram @trustscania</a></p></div>
