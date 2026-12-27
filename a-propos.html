@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Schibsted+Grotesk:wght@500;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -275,6 +275,24 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 @media(max-width:720px){.cmpw{overflow:visible}.cmp{min-width:0}.cmp thead{display:none}.cmp tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.cmp tbody th,.cmp td{display:block;border:0;padding:4px 0;width:auto}.cmp td::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink);font-size:15px}.ticks,.steps.s4{grid-template-columns:minmax(0,1fr)}.checks>li{grid-template-columns:minmax(0,1fr);gap:10px}.checks>li::before{font-size:40px}}
 @media(max-width:560px){footer .wrap{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%;white-space:normal;text-align:center}.accord .btn,.upsell .btn{white-space:normal;text-align:center}}
 @media(max-width:420px){.nav{gap:12px}}
+
+/* ===== Refonte 2026-12 : style commun (en-tête nuit, titres Schibsted Grotesk, bleu signal) ===== */
+:root{--night:#071233;--blue:#2F6BFF;--mist:#EAF1FF;--line:#D3DDF0}
+h1,h2,h3,.brand{font-family:"Schibsted Grotesk",Archivo,sans-serif;font-stretch:100%;letter-spacing:-.025em}
+h1{font-weight:900;line-height:.98}
+h2{font-weight:800;line-height:1.02}
+.btn{border-radius:12px}
+.btn.solid{background:var(--blue)}.btn.solid:hover{background:#1E55E0}
+body>header{background:rgba(7,18,51,.92);border-bottom:1px solid rgba(255,255,255,.08)}
+body>header .brand,body>header .brand span{color:#fff}
+body>header .nav a.l{color:#B9C6E6}body>header .nav a.l:hover,body>header .nav a.l[aria-current]{color:#fff}
+body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);background:transparent}
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(47,107,255,.28),transparent 60%),var(--night);color:#fff}
+.hero .lead,.hero p{color:#C3CFEA}
+.hero a:not(.btn){color:#FFE45C}
+.hero .crumbs,.hero .crumbs a{color:#9FB0D6}
+.hero .btn.line{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
+.final{background:var(--night);color:#fff}
 </style>
 </head>
 <body>
