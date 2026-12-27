@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Schibsted+Grotesk:wght@500;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://trustscania.fr/#org","name":"TrustScan IA","alternateName":"TrustScania","url":"https://trustscania.fr/","logo":"https://trustscania.fr/favicon.png","email":"contact@trustscania.fr","description":"Service français 100 % en ligne d'audit de la visibilité des entreprises dans les assistants IA (ChatGPT, Gemini, Claude, Perplexity), pour les entreprises et les agences.","foundingDate":"2026-11","areaServed":[{"@type":"Country","name":"France"},{"@type":"City","name":"Paris"},{"@type":"AdministrativeArea","name":"Île-de-France"}],"knowsAbout":["visibilité dans les IA","GEO (Generative Engine Optimization)","audit de site"],"contactPoint":{"@type":"ContactPoint","contactType":"service client","email":"contact@trustscania.fr","availableLanguage":["fr","en"]},"sameAs":["https://www.instagram.com/trustscania/","https://trustscania.gumroad.com/"]},
@@ -252,6 +252,69 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 @media(max-width:720px){.cmpw{overflow:visible}.cmp{min-width:0}.cmp thead{display:none}.cmp tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}.cmp tbody th,.cmp td{display:block;border:0;padding:4px 0;width:auto}.cmp td::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink);font-size:15px}.ticks,.steps.s4{grid-template-columns:minmax(0,1fr)}.checks>li{grid-template-columns:minmax(0,1fr);gap:10px}.checks>li::before{font-size:40px}}
 @media(max-width:560px){footer .wrap{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%;white-space:normal;text-align:center}.accord .btn,.upsell .btn{white-space:normal;text-align:center}}
 @media(max-width:420px){.nav{gap:12px}}
+
+/* ===== Refonte 2026-12 : « la conversation avec l'IA »
+   Idée forte : le haut de page est une fenêtre d'assistant IA ; l'adresse tapée par le visiteur apparaît, surlignée, dans la réponse.
+   Couleurs : nuit #071233, encre #0E2350, bleu signal #2F6BFF, glace #EAF1FF, surligneur #FFE45C (réservé à « être cité »), alerte #FF6B6B.
+   Typo : Schibsted Grotesk (titres, serrés) + Source Sans 3 (texte). Alignement à gauche. ===== */
+:root{--night:#071233;--blue:#2F6BFF;--ice:#EAF1FF;--mist:#EAF1FF;--line:#D3DDF0}
+h1,h2,h3,.brand{font-family:"Schibsted Grotesk",Archivo,sans-serif;font-stretch:100%;letter-spacing:-.025em}
+h1{font-weight:900;font-size:clamp(40px,5.6vw,74px);line-height:.98}
+h2{font-weight:800;line-height:1.02}
+h3{font-weight:700;letter-spacing:-.01em}
+.btn{border-radius:12px}
+.btn.solid{background:var(--blue)}.btn.solid:hover{background:#1E55E0}
+header{background:rgba(7,18,51,.92);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{color:#fff}.brand span{color:#fff}
+.nav a.l{color:#B9C6E6}.nav a.l:hover,.nav a.l[aria-current]{color:#fff}
+.nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);background:transparent}
+.hero{background:radial-gradient(900px 500px at 85% 20%,rgba(47,107,255,.28),transparent 60%),var(--night);color:#fff;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .lead{color:#C3CFEA}
+.hero .scan label{color:#fff}
+.composer{background:#fff;border-radius:18px;padding:8px;gap:8px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6),0 0 0 6px rgba(47,107,255,.18)}
+.composer .field input{border:0;min-height:60px;background:#fff;font-size:20px}
+.composer .field input:focus-visible{outline:2px solid var(--blue);outline-offset:0;border-radius:12px}
+.composer .btn{min-height:60px;border-radius:12px}
+.hero .hint{color:#9FB0D6}.hero .hint a{color:#FFE45C}
+.hero .err{color:#FF8A8A}.hero .status{color:#9DC0FF}
+.hero .chat{background:#fff;border-radius:20px;padding:0 0 20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden}
+.chat-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;background:#F3F6FC;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.chat-bar span{width:10px;height:10px;border-radius:50%;background:#D3DDF0}
+.chat-bar b{margin-left:8px;font-weight:600}
+.hero .chat .q{margin:20px 20px 0 22%;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:12px 16px;font-weight:600}
+.hero .chat .a{margin:18px 20px 0;color:var(--ink2);font-size:16px}
+.hero .chat ol{margin:10px 20px 0;gap:8px}
+.hero .chat li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:flex-start}
+.hero .chat li b{font-family:"Schibsted Grotesk",sans-serif;color:var(--blue);min-width:1em}
+.hero .chat li span{display:flex;flex-direction:column;font-weight:600}
+.hero .chat li small{font-weight:400;color:var(--ink2);font-size:14px}
+.hero .chat li.miss{border:2px dashed #FF6B6B;color:var(--ink)}
+.hero .chat li.miss b{color:#E5484D}
+.hero .chat mark{background:linear-gradient(transparent 45%,#FFE45C 45%);color:var(--ink);padding:0 2px;word-break:break-all}
+.hero .chat .ex{margin:12px 20px 0;font-size:13px}
+.engines{background:var(--night);color:#8FA3D1;border-top:1px solid rgba(255,255,255,.08)}
+.engines .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px;padding-top:18px;padding-bottom:22px;font-size:15px}
+.engines b{color:#fff;font:700 19px "Schibsted Grotesk",sans-serif;letter-spacing:-.01em}
+.answer{background:#fff;color:var(--ink)}
+.answer .wrap{display:block}
+.ans-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.answer .lead{color:var(--ink2);margin-top:0}
+.grid-t{margin-top:clamp(40px,6vw,64px);font-size:19px}
+.pts{display:flex;margin-top:16px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.pts>div{flex:var(--w) 1 0;padding:18px 16px 20px;background:var(--ice);border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:6px;min-height:150px}
+.pts>div:last-child{border-right:0}
+.pts>div:nth-child(odd){background:#fff}
+.pts b{font:900 40px/1 "Schibsted Grotesk",sans-serif;color:var(--blue);letter-spacing:-.03em}
+.pts span{font-size:15px;line-height:1.35;font-weight:600}
+.answer .ex{margin-top:12px;font-size:14px;color:var(--ink2)}
+.steps{border-top-color:var(--blue)}
+.steps li::before{font-family:"Schibsted Grotesk",sans-serif;font-weight:900}
+.final{background:var(--night);color:#fff}
+.final .lead{color:#C3CFEA}
+@media(max-width:900px){.hero-grid,.ans-head{grid-template-columns:minmax(0,1fr)}.pts{flex-direction:column}.pts>div{border-right:0;border-bottom:2px solid var(--ink);min-height:0;flex-direction:row;align-items:center;gap:14px}.pts>div:last-child{border-bottom:0}.pts b{font-size:30px;min-width:1.4em}}
+@media(max-width:560px){.composer{flex-direction:column}.composer .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -269,21 +332,35 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
-    <h1>Quand un client demande à l'IA <q>qui choisir&nbsp;?</q>, <span class="nw">est-ce qu'elle</span> vous cite&nbsp;?</h1>
-    <p class="lead">ChatGPT, Gemini et Perplexity ne donnent pas dix liens : ils recommandent quelques entreprises. Tapez l'adresse de votre site et voyez ce qu'ils comprennent de vous.</p>
-    <form class="scan" id="scan" novalidate>
-      <label for="url">L'adresse de votre site</label>
-      <div class="row">
-        <div class="field"><input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-entreprise.fr" required></div>
-        <button class="btn solid" type="submit" id="go">Faire le test gratuit</button>
-      </div>
-      <p class="err" id="err" hidden>Entrez l'adresse de votre site, par exemple www.votre-entreprise.fr</p>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="hint">Gratuit, sans inscription, résultat en moins d'une minute. <a href="/agences">Vous êtes une agence&nbsp;? Proposez l'audit à vos clients</a></p>
-    </form>
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <h1>Quand un client demande à l'IA <q>qui choisir&nbsp;?</q>, <span class="nw">est-ce qu'elle</span> vous cite&nbsp;?</h1>
+      <p class="lead">ChatGPT, Gemini et Perplexity ne donnent pas dix liens : ils recommandent quelques entreprises. Tapez l'adresse de votre site et voyez ce qu'ils comprennent de vous.</p>
+      <form class="scan" id="scan" novalidate>
+        <label for="url">L'adresse de votre site</label>
+        <div class="row composer">
+          <div class="field"><input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-entreprise.fr" required></div>
+          <button class="btn solid" type="submit" id="go">Faire le test gratuit</button>
+        </div>
+        <p class="err" id="err" hidden>Entrez l'adresse de votre site, par exemple www.votre-entreprise.fr</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="hint">Gratuit, sans inscription, résultat en moins d'une minute. <a href="/agences">Vous êtes une agence&nbsp;? Proposez l'audit à vos clients</a></p>
+      </form>
+    </div>
+    <div class="chat" aria-label="Exemple de réponse d'un assistant IA">
+      <div class="chat-bar"><span></span><span></span><span></span><b>Assistant IA</b></div>
+      <p class="q">Quel cabinet comptable choisir pour ma PME&nbsp;?</p>
+      <p class="a">Voici les cabinets que je recommande&nbsp;:</p>
+      <ol>
+        <li><b>1</b><span>Votre concurrent<small>site clair, avis visibles</small></span></li>
+        <li><b>2</b><span>Un autre concurrent<small>zone et tarifs bien indiqués</small></span></li>
+        <li class="miss"><b>?</b><span><mark id="slot">votre-entreprise.fr</mark><small id="slotnote">n'apparaît pas dans la réponse</small></span></li>
+      </ol>
+      <p class="ex">Exemple pour illustrer, pas une vraie réponse.</p>
+    </div>
   </div>
 </section>
+<div class="engines"><div class="wrap"><span>Le test lit votre site comme le font</span><b>ChatGPT</b><b>Gemini</b><b>Claude</b><b>Perplexity</b></div></div>
 
 <section class="band diag" id="diag" hidden aria-labelledby="diag-h">
   <div class="wrap">
@@ -334,20 +411,20 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 
 <section class="band answer" id="reponse">
   <div class="wrap">
-    <div>
+    <div class="ans-head">
       <h2>L'IA ne montre plus une liste de liens. Elle choisit pour votre client.</h2>
-      <p class="lead">Un site peut sembler clair à son propriétaire et rester flou pour une IA : services mal décrits, ville absente, pas d'avis visibles, coordonnées incomplètes. Dans ce cas, elle cite quelqu'un d'autre.</p>
+      <p class="lead">Un site peut sembler clair à son propriétaire et rester flou pour une IA&nbsp;: services mal décrits, ville absente, pas d'avis visibles, coordonnées incomplètes. Dans ce cas, elle cite quelqu'un d'autre.</p>
     </div>
-    <div class="chat" aria-label="Exemple de réponse d'un assistant IA">
-      <p class="who">Assistant IA</p>
-      <p class="q">Quel cabinet comptable choisir pour ma PME&nbsp;?</p>
-      <ol>
-        <li><b>1.</b><span>Votre concurrent, site clair et avis visibles</span></li>
-        <li><b>2.</b><span>Un autre concurrent</span></li>
-        <li class="miss"><b>?</b><span>Votre entreprise n'apparaît pas</span></li>
-      </ol>
-      <p class="ex">Exemple pour illustrer, pas une vraie réponse.</p>
+    <h3 class="grid-t">Ce que l'IA vérifie avant de vous citer, sur 100 points</h3>
+    <div class="pts" role="list">
+      <div role="listitem" style="--w:20"><b>20</b><span>Votre activité, clairement nommée</span></div>
+      <div role="listitem" style="--w:20"><b>20</b><span>Votre zone et les villes servies</span></div>
+      <div role="listitem" style="--w:20"><b>20</b><span>Des preuves : avis, réalisations, chiffres</span></div>
+      <div role="listitem" style="--w:15"><b>15</b><span>Des coordonnées complètes</span></div>
+      <div role="listitem" style="--w:15"><b>15</b><span>Qui vous êtes, depuis quand, où</span></div>
+      <div role="listitem" style="--w:10"><b>10</b><span>Des données lisibles par les machines</span></div>
     </div>
+    <p class="ex">C'est la grille utilisée par le test gratuit. Le score de votre site s'affiche juste après le test.</p>
   </div>
 </section>
 
@@ -577,6 +654,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
     setTimeout(()=>b.textContent='Copier',2000);
   });
 }
+</script>
+<script>
+(function(){var i=document.getElementById('url'),m=document.getElementById('slot'),n=document.getElementById('slotnote');if(!i||!m)return;
+ i.addEventListener('input',function(){var v=i.value.trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/.*$/,'');
+  m.textContent=v||'votre-entreprise.fr';n.textContent=v?'serez-vous dans la réponse ? Lancez le test':'n\'apparaît pas dans la réponse'});})();
 </script>
 </body>
 </html>
