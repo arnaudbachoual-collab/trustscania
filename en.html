@@ -681,9 +681,9 @@ header{background:rgba(7,18,51,.92);border-bottom:1px solid rgba(255,255,255,.08
 {
 
   const P=[
-    {t:"Does the AI know you?",q:u=>`What do you know about the business that owns the website ${u}? Describe what it does, its town or service area, its services and what its customers say. If you don't know it or aren't sure, say so clearly.`},
-    {t:"Does the AI recommend you?",q:u=>`Visit the website ${u} to understand what the business does and where it operates. Then, if a customer were looking for this type of service in that area, which 3 businesses would you recommend, and why? Would this business be on your list?`},
-    {t:"Does the AI trust you?",q:u=>`Review the website ${u} the way a cautious customer would. Give it a trust score out of 100, then list 3 things that build trust and 3 things that raise doubts (missing information, unclear message, no reviews, contact details…).`}
+    {t:"Does the AI know this company?",q:u=>`What do you know about the business that owns the website ${u}? Describe what it does, its town or service area, its services and what its customers say. If you don't know it or aren't sure, say so clearly.`},
+    {t:"Does the AI recommend it?",q:u=>`Visit the website ${u} to understand what the business does and where it operates. Then, if a customer were looking for this type of service in that area, which 3 businesses would you recommend, and why? Would this business be on your list?`},
+    {t:"Does the AI trust it?",q:u=>`Review the website ${u} the way a cautious customer would. Give it a trust score out of 100, then list 3 things that build trust and 3 things that raise doubts (missing information, unclear message, no reviews, contact details…).`}
   ];
   const A=[
     {n:'ChatGPT',h:q=>'https://chatgpt.com/?q='+encodeURIComponent(q)},
