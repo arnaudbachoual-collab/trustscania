@@ -344,6 +344,68 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
 .hero .crumbs,.hero .crumbs a{color:#9FB0D6}
 .hero .btn.line{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
 .final{background:var(--night);color:#fff}
+/* ===== Refonte 2026-12 : « la conversation avec l'IA »
+   Idée forte : le haut de page est une fenêtre d'assistant IA ; l'adresse tapée par le visiteur apparaît, surlignée, dans la réponse.
+   Couleurs : nuit #071233, encre #0E2350, bleu signal #2F6BFF, glace #EAF1FF, surligneur #FFE45C (réservé à « être cité »), alerte #FF6B6B.
+   Typo : Schibsted Grotesk (titres, serrés) + Source Sans 3 (texte). Alignement à gauche. ===== */
+:root{--night:#071233;--blue:#2F6BFF;--ice:#EAF1FF;--mist:#EAF1FF;--line:#D3DDF0}
+h1,h2,h3,.brand{font-family:"Schibsted Grotesk",Archivo,sans-serif;font-stretch:100%;letter-spacing:-.025em}
+h1{font-weight:900;font-size:clamp(40px,5.6vw,74px);line-height:.98}
+h2{font-weight:800;line-height:1.02}
+h3{font-weight:700;letter-spacing:-.01em}
+.btn{border-radius:12px}
+.btn.solid{background:var(--blue)}.btn.solid:hover{background:#1E55E0}
+header{background:rgba(7,18,51,.92);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{color:#fff}.brand span{color:#fff}
+.nav a.l{color:#B9C6E6}.nav a.l:hover,.nav a.l[aria-current]{color:#fff}
+.nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);background:transparent}
+.hero{background:radial-gradient(900px 500px at 85% 20%,rgba(47,107,255,.28),transparent 60%),var(--night);color:#fff;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .lead{color:#C3CFEA}
+.hero .scan label{color:#fff}
+.composer{background:#fff;border-radius:18px;padding:8px;gap:8px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6),0 0 0 6px rgba(47,107,255,.18)}
+.composer .field input{border:0;min-height:60px;background:#fff;font-size:20px}
+.composer .field input:focus-visible{outline:2px solid var(--blue);outline-offset:0;border-radius:12px}
+.composer .btn{min-height:60px;border-radius:12px}
+.hero .hint{color:#9FB0D6}.hero .hint a{color:#FFE45C}
+.hero .err{color:#FF8A8A}.hero .status{color:#9DC0FF}
+.hero .chat{background:#fff;border-radius:20px;padding:0 0 20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden}
+.chat-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;background:#F3F6FC;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.chat-bar span{width:10px;height:10px;border-radius:50%;background:#D3DDF0}
+.chat-bar b{margin-left:8px;font-weight:600}
+.hero .chat .q{margin:20px 20px 0 22%;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:12px 16px;font-weight:600}
+.hero .chat .a{margin:18px 20px 0;color:var(--ink2);font-size:16px}
+.hero .chat ol{margin:10px 20px 0;gap:8px}
+.hero .chat li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:flex-start}
+.hero .chat li b{font-family:"Schibsted Grotesk",sans-serif;color:var(--blue);min-width:1em}
+.hero .chat li span{display:flex;flex-direction:column;font-weight:600}
+.hero .chat li small{font-weight:400;color:var(--ink2);font-size:14px}
+.hero .chat li.miss{border:2px dashed #FF6B6B;color:var(--ink)}
+.hero .chat li.miss b{color:#E5484D}
+.hero .chat mark{background:linear-gradient(transparent 45%,#FFE45C 45%);color:var(--ink);padding:0 2px;word-break:break-all}
+.hero .chat .ex{margin:12px 20px 0;font-size:13px}
+.engines{background:var(--night);color:#8FA3D1;border-top:1px solid rgba(255,255,255,.08)}
+.engines .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px;padding-top:18px;padding-bottom:22px;font-size:15px}
+.engines b{color:#fff;font:700 19px "Schibsted Grotesk",sans-serif;letter-spacing:-.01em}
+.answer{background:#fff;color:var(--ink)}
+.answer .wrap{display:block}
+.ans-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.answer .lead{color:var(--ink2);margin-top:0}
+.grid-t{margin-top:clamp(40px,6vw,64px);font-size:19px}
+.pts{display:flex;margin-top:16px;border-radius:16px;overflow:hidden;border:2px solid var(--ink)}
+.pts>div{flex:var(--w) 1 0;padding:18px 16px 20px;background:var(--ice);border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:6px;min-height:150px}
+.pts>div:last-child{border-right:0}
+.pts>div:nth-child(odd){background:#fff}
+.pts b{font:900 40px/1 "Schibsted Grotesk",sans-serif;color:var(--blue);letter-spacing:-.03em}
+.pts span{font-size:15px;line-height:1.35;font-weight:600}
+.answer .ex{margin-top:12px;font-size:14px;color:var(--ink2)}
+.steps{border-top-color:var(--blue)}
+.steps li::before{font-family:"Schibsted Grotesk",sans-serif;font-weight:900}
+.final{background:var(--night);color:#fff}
+.final .lead{color:#C3CFEA}
+@media(max-width:900px){.hero-grid,.ans-head{grid-template-columns:minmax(0,1fr)}.pts{flex-direction:column}.pts>div{border-right:0;border-bottom:2px solid var(--ink);min-height:0;flex-direction:row;align-items:center;gap:14px}.pts>div:last-child{border-bottom:0}.pts b{font-size:30px;min-width:1.4em}}
+@media(max-width:560px){.composer{flex-direction:column}.composer .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -360,21 +422,35 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
-    <h1>When a customer asks an AI <q>who should I hire near me?</q>, <span class="nw">does it</span> name you?</h1>
-    <p class="lead">ChatGPT, Gemini and Perplexity don't give ten links: they recommend a handful of businesses. Type your website address and see what they understand about you.</p>
-    <form class="scan" id="scan" novalidate>
-      <label for="url">Your website address</label>
-      <div class="row">
-        <div class="field"><input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.your-business.com" required></div>
-        <button class="btn solid" type="submit" id="go">Run the free test</button>
-      </div>
-      <p class="err" id="err" hidden>Enter your website address, for example www.example-bakery.com</p>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="hint">Free, no sign-up, results in under a minute.</p>
-    </form>
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <h1>When a customer asks an AI <q>who should I hire?</q>, <span class="nw">does it</span> name you?</h1>
+      <p class="lead">ChatGPT, Gemini and Perplexity don't give ten links: they recommend a handful of businesses. Type your website address and see what they understand about you.</p>
+      <form class="scan" id="scan" novalidate>
+        <label for="url">Your website address</label>
+        <div class="row composer">
+          <div class="field"><input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.your-business.com" required></div>
+          <button class="btn solid" type="submit" id="go">Run the free test</button>
+        </div>
+        <p class="err" id="err" hidden>Enter your website address, for example www.your-business.com</p>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="hint">Free, no sign-up, results in under a minute.</p>
+      </form>
+    </div>
+    <div class="chat" aria-label="Example of an AI assistant's answer">
+      <div class="chat-bar"><span></span><span></span><span></span><b>AI assistant</b></div>
+      <p class="q">Which accounting firm should my small business choose?</p>
+      <p class="a">Here are the firms I recommend:</p>
+      <ol>
+        <li><b>1</b><span>Your competitor<small>clear website, visible reviews</small></span></li>
+        <li><b>2</b><span>Another competitor<small>service area and prices clearly stated</small></span></li>
+        <li class="miss"><b>?</b><span><mark id="slot">your-business.com</mark><small id="slotnote">doesn't appear in the answer</small></span></li>
+      </ol>
+      <p class="ex">Example for illustration, not a real answer.</p>
+    </div>
   </div>
 </section>
+<div class="engines"><div class="wrap"><span>The test reads your website the way these do:</span><b>ChatGPT</b><b>Gemini</b><b>Claude</b><b>Perplexity</b></div></div>
 
 <section class="band diag" id="diag" hidden aria-labelledby="diag-h">
   <div class="wrap">
@@ -425,20 +501,20 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
 
 <section class="band answer" id="reponse">
   <div class="wrap">
-    <div>
+    <div class="ans-head">
       <h2>AI no longer shows a list of links. It chooses for your customer.</h2>
       <p class="lead">A website can look clear to its owner and still be vague to an AI: services poorly described, no town mentioned, no visible reviews, incomplete contact details. When that happens, it names someone else.</p>
     </div>
-    <div class="chat" aria-label="Example of an AI assistant's answer">
-      <p class="who">AI assistant</p>
-      <p class="q">Which electrician can I trust near me?</p>
-      <ol>
-        <li><b>1.</b><span>Your competitor, with a clear website and visible reviews</span></li>
-        <li><b>2.</b><span>Another competitor</span></li>
-        <li class="miss"><b>?</b><span>Your business doesn't appear</span></li>
-      </ol>
-      <p class="ex">Example for illustration, not a real answer.</p>
+    <h3 class="grid-t">What AI checks before naming you, out of 100 points</h3>
+    <div class="pts" role="list">
+      <div role="listitem" style="--w:20"><b>20</b><span>Your business, clearly named</span></div>
+      <div role="listitem" style="--w:20"><b>20</b><span>Your area and the towns you serve</span></div>
+      <div role="listitem" style="--w:20"><b>20</b><span>Proof: reviews, projects, figures</span></div>
+      <div role="listitem" style="--w:15"><b>15</b><span>Complete contact details</span></div>
+      <div role="listitem" style="--w:15"><b>15</b><span>Who you are, since when, where</span></div>
+      <div role="listitem" style="--w:10"><b>10</b><span>Data machines can read</span></div>
     </div>
+    <p class="ex">This is the grid our free test uses.</p>
   </div>
 </section>
 
@@ -553,7 +629,7 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
   const GO_LABEL=go.textContent;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show=(sec,focusEl)=>{sec.hidden=false;sec.scrollIntoView({behavior:reduce?'auto':'smooth'});if(focusEl)focusEl.focus({preventScroll:true})};
-  const BAD_URL='Enter your website address, for example www.example-bakery.com';
+  const BAD_URL='Enter your website address, for example www.your-business.com';
   let lastUrl='';
 
   function renderPick(){
@@ -650,6 +726,11 @@ body>header .nav a.lang{color:#B9C6E6;border-color:rgba(255,255,255,.25);backgro
     setTimeout(()=>b.textContent='Copy',2000);
   });
 }
+</script>
+<script>
+(function(){var i=document.getElementById('url'),m=document.getElementById('slot'),n=document.getElementById('slotnote');if(!i||!m)return;
+ i.addEventListener('input',function(){var v=i.value.trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace(/\/.*$/,'');
+  m.textContent=v||'your-business.com';n.textContent=v?'will you be in the answer? Run the test':'doesn\'t appear in the answer'});})();
 </script>
 </body>
 </html>
