@@ -6,6 +6,8 @@ module.exports = async (req, res) => {
   const key = process.env.STRIPE_LECTURE_KEY;
   const send = (o) => { res.statusCode = 200; res.end(JSON.stringify(o)); };
   if (!key) return send({ ok: false, reason: 'cle_manquante' });
+  // N'accepte qu'une clé restreinte (rk_) du vrai compte (live) : ni clé de test, ni clé secrète complète.
+  if (!/^rk_live_/.test(key.trim())) return send({ ok: false, reason: /^sk_/.test(key.trim()) ? 'cle_trop_puissante' : /_test_/.test(key) ? 'cle_de_test' : 'cle_non_reconnue' });
   try {
     const since = Math.floor((Date.now() - 30 * 864e5) / 1000);
     let sessions = [], after = null;
@@ -16,7 +18,7 @@ module.exports = async (req, res) => {
       u.searchParams.set('created[gte]', String(since));
       u.searchParams.append('expand[]', 'data.line_items');
       if (after) u.searchParams.set('starting_after', after);
-      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + key } });
+      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + key.trim() } });
       if (!r.ok) return send({ ok: false, reason: 'stripe_' + r.status });
       const j = await r.json();
       sessions = sessions.concat(j.data || []);
