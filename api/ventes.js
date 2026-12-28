@@ -1,8 +1,11 @@
 // Ventes Stripe pour le QG : commandes payées sur les 30 derniers jours (aucune donnée client renvoyée).
 // La clé est une clé Stripe restreinte en lecture seule, rangée dans la variable STRIPE_LECTURE_KEY (réglée dans Vercel).
+const { autorise, refuse } = require('./_acces');
+
 module.exports = async (req, res) => {
+  if (!autorise(req)) return refuse(res);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=600');
+  res.setHeader('Cache-Control', 'private, max-age=120');
   const key = process.env.STRIPE_LECTURE_KEY;
   const send = (o) => { res.statusCode = 200; res.end(JSON.stringify(o)); };
   if (!key) return send({ ok: false, reason: 'cle_manquante' });

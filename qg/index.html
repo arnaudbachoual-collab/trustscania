@@ -486,12 +486,12 @@ function recount(){const d30=Date.now()-30*864e5;
  STATS.prospects=scans.filter(isProsp).length;
  STATS.visiteurs=scans.filter(e=>!isProsp(e)&&!/\btrustscania\.fr\b/.test(e.texte||'')).length;
  STATS.deploys=journal.filter(e=>e.type==='deploy'&&new Date(e.t)>d30).length;renderStats()}
-async function loadJournal(){try{const r=await fetch('/api/journal',{cache:'no-store'});const j=await r.json();if(j&&Array.isArray(j.events)){journal=j.events;recount();return j.events}}catch(_){}return[]}
+async function loadJournal(){try{const r=await fetch('/api/journal',{cache:'no-store'});if(r.status===401){location.reload();return[]}const j=await r.json();if(j&&Array.isArray(j.events)){journal=j.events;recount();return j.events}}catch(_){}return[]}
 let gum=null,stp=null;
 function salesStats(){const parts=[gum,stp].filter(x=>x&&x.ok);if(!parts.length){STATS.ventes='clé ?';STATS.ca='clé ?';renderStats();return}
  STATS.ventes=parts.reduce((t,x)=>t+(x.ventes30||0),0)+(gum&&gum.ok?'':' (Stripe seul)')+(stp&&stp.ok?'':' (Gumroad seul)');
  STATS.ca=parts.reduce((t,x)=>t+(x.ca30||0),0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €';renderStats()}
-async function loadSales(){try{const r=await fetch('https://qg-trustscan-ia.vercel.app/api/stats');gum=await r.json()}catch(_){gum=null}
+async function loadSales(){try{const r=await fetch('/api/gumroad');gum=await r.json()}catch(_){gum=null}
  return (gum&&gum.ok?gum.recentes||[]:[]).map(v=>({id:'sale-'+v.t+'-'+v.produit,t:v.t,agent:'fact',texte:'Encaisse une vente Gumroad : '+v.produit+', '+v.prix}))}
 async function loadStripe(){try{const r=await fetch('/api/ventes');stp=await r.json()}catch(_){stp=null}
  return (stp&&stp.ok?stp.recentes||[]:[]).map(v=>({id:'stripe-'+v.id,t:v.t,agent:'fact',texte:'Encaisse une vente Stripe : '+v.produit+', '+v.prix}))}

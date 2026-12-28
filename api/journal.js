@@ -1,10 +1,12 @@
 // Lecture du journal des actions réelles pour le QG (trustscania.fr/qg).
 // Ajoute aussi, une seule fois par version, l'action de Tom quand une nouvelle version du site est en ligne.
 const { readJournal, markDeploy } = require('./_journal');
+const { autorise, refuse } = require('./_acces');
 
 module.exports = async (req, res) => {
+  if (!autorise(req)) return refuse(res);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
+  res.setHeader('Cache-Control', 'private, no-store');
   try {
     const sha = process.env.VERCEL_GIT_COMMIT_SHA;
     if (process.env.VERCEL_ENV === 'production' && sha) {
